@@ -1,0 +1,314 @@
+{
+  "updated": "2026-12-11",
+  "source": "fallback",
+  "org": {
+    "name": "CEPTA",
+    "eyebrow": "Parent & Teacher Organization",
+    "tagline": "We raise money and organize volunteers for every school in District 165 \u2014 funding the playgrounds, assemblies, field trips and classroom supplies the district budget doesn't cover.",
+    "email": "cepta165@gmail.com",
+    "facebookHandle": "CePTA165",
+    "facebookUrl": "https://www.facebook.com/CePTA165",
+    "requestEmail": "cepta165@gmail.com"
+  },
+  "facts": [
+    {
+      "label": "When",
+      "value": "4:30 p.m., fourth Tuesdays"
+    },
+    {
+      "label": "Where",
+      "value": "MCMS Library"
+    },
+    {
+      "label": "Who",
+      "value": "Any District 165 family"
+    },
+    {
+      "label": "Cost",
+      "value": "No membership fee"
+    }
+  ],
+  "schools": [
+    {
+      "name": "Locust",
+      "level": "Elementary",
+      "key": "locust"
+    },
+    {
+      "name": "Grant",
+      "level": "Intermediate",
+      "key": "grant"
+    },
+    {
+      "name": "MCMS",
+      "level": "Middle School",
+      "key": "mcms"
+    }
+  ],
+  "officers": [
+    {
+      "role": "President",
+      "name": "Tanya Varney",
+      "lead": true
+    },
+    {
+      "role": "Vice President",
+      "name": "AnnMarie Miller",
+      "lead": false
+    },
+    {
+      "role": "Vice President",
+      "name": "Stephanie Swanson",
+      "lead": false
+    },
+    {
+      "role": "Secretary",
+      "name": "Alex Hickey",
+      "lead": false
+    },
+    {
+      "role": "Treasurer",
+      "name": "Amy While",
+      "lead": false
+    }
+  ],
+  "meetings": [
+    {
+      "date": "2027-01-26",
+      "time": "4:30 p.m."
+    },
+    {
+      "date": "2027-02-23",
+      "time": "4:30 p.m."
+    },
+    {
+      "date": "2027-03-23",
+      "time": "4:30 p.m."
+    },
+    {
+      "date": "2027-04-27",
+      "time": "4:30 p.m."
+    },
+    {
+      "date": "2027-05-25",
+      "time": "4:30 p.m."
+    }
+  ],
+  "meetingIntro": "CEPTA meets in the MCMS library on the same Tuesdays as the Board of Education. Meetings run about an hour. Enter through the main doors and sign in at the office.",
+  "newHere": [
+    "You don't need to join anything or bring anything. Sit in, listen, and see what's being planned for your child's building.",
+    "There's no membership fee and no obligation to volunteer afterward. Most people start by helping at one event."
+  ],
+  "funding": [
+    "Playground equipment at Locust and Grant",
+    "Family fun nights",
+    "Activity days",
+    "Student agendas",
+    "Take-home folders",
+    "School assemblies",
+    "Field trips",
+    "Classroom supplies",
+    "Staff appreciation"
+  ],
+  "fundraisers": [
+    {
+      "name": "Cherrydale",
+      "detail": "Fall catalog sale",
+      "school": ""
+    },
+    {
+      "name": "Butter Braids",
+      "detail": "Frozen pastry sale",
+      "school": ""
+    },
+    {
+      "name": "McScare Night",
+      "detail": "McDonald's fundraiser",
+      "school": ""
+    },
+    {
+      "name": "Art to Remember",
+      "detail": "Student artwork keepsakes",
+      "school": ""
+    },
+    {
+      "name": "Boosterthon",
+      "detail": "Pledge-based fun run",
+      "school": "Locust"
+    },
+    {
+      "name": "Bowl-a-thon",
+      "detail": "Sponsored bowling event",
+      "school": "Grant"
+    },
+    {
+      "name": "Color Run",
+      "detail": "Sponsored color run",
+      "school": "MCMS"
+    }
+  ],
+  "requestUrl": "",
+  "events": [
+    {
+      "date": "2027-02-13",
+      "title": "Family Fun Night",
+      "time": "6:00 p.m.",
+      "location": "MCMS Gym",
+      "school": "District-wide",
+      "description": "Games, pizza and a raffle. Everyone welcome."
+    }
+  ],
+  "updates": [
+    {
+      "date": "2026-12-11",
+      "title": "New CEPTA page is live",
+      "body": "Meeting dates, fundraisers and a new request form for staff all live here now."
+    }
+  ],
+  "budget": {
+    "status": "example",
+    "asOf": "2026-12-11",
+    "intro": "",
+    "carryover": 0,
+    "income": [
+      {
+        "source": "Boosterthon",
+        "amount": 4120,
+        "date": "2026-10-15",
+        "notes": "Locust fun run"
+      },
+      {
+        "source": "Color Run",
+        "amount": 2730,
+        "date": "2026-09-26",
+        "notes": "MCMS"
+      },
+      {
+        "source": "Cherrydale",
+        "amount": 2090,
+        "date": "2026-10-30",
+        "notes": "Fall catalog"
+      },
+      {
+        "source": "Butter Braids",
+        "amount": 1480,
+        "date": "2026-11-14",
+        "notes": ""
+      },
+      {
+        "source": "Bowl-a-thon",
+        "amount": 1110,
+        "date": "2026-11-07",
+        "notes": "Grant"
+      },
+      {
+        "source": "Art to Remember",
+        "amount": 595,
+        "date": "2026-12-01",
+        "notes": ""
+      },
+      {
+        "source": "McScare Night",
+        "amount": 355,
+        "date": "2026-10-29",
+        "notes": ""
+      }
+    ],
+    "spending": [
+      {
+        "category": "Playground",
+        "amount": 3400,
+        "school": "Grant",
+        "date": "2026-09-18",
+        "notes": "Gaga ball pit and surfacing"
+      },
+      {
+        "category": "Classroom dollars",
+        "amount": 2106,
+        "school": "District-wide",
+        "date": "2026-12-01",
+        "notes": "Reimbursements paid to date"
+      },
+      {
+        "category": "Assemblies",
+        "amount": 1350,
+        "school": "District-wide",
+        "date": "2026-10-22",
+        "notes": "Author visit"
+      },
+      {
+        "category": "Family events",
+        "amount": 985,
+        "school": "District-wide",
+        "date": "2026-11-20",
+        "notes": "Family fun night"
+      },
+      {
+        "category": "Field trips",
+        "amount": 740,
+        "school": "Locust",
+        "date": "2026-10-09",
+        "notes": ""
+      },
+      {
+        "category": "Staff appreciation",
+        "amount": 564,
+        "school": "District-wide",
+        "date": "2026-11-25",
+        "notes": ""
+      }
+    ],
+    "classroomDollars": [
+      {
+        "school": "Locust",
+        "students": 242,
+        "claimed": 1044,
+        "rate": 6
+      },
+      {
+        "school": "Grant",
+        "students": 191,
+        "claimed": 630,
+        "rate": 6
+      },
+      {
+        "school": "MCMS",
+        "students": 232,
+        "claimed": 432,
+        "rate": 6
+      }
+    ],
+    "funded": [
+      {
+        "date": "2026-11-18",
+        "what": "Leveled reader sets for second grade",
+        "school": "Locust",
+        "amount": 480
+      },
+      {
+        "date": "2026-11-04",
+        "what": "Gaga ball pit",
+        "school": "Grant",
+        "amount": 1250
+      },
+      {
+        "date": "2026-10-22",
+        "what": "Author visit and assembly",
+        "school": "District-wide",
+        "amount": 900
+      },
+      {
+        "date": "2026-10-14",
+        "what": "Robotics club parts",
+        "school": "MCMS",
+        "amount": 615
+      },
+      {
+        "date": "2026-09-23",
+        "what": "Indoor recess games",
+        "school": "Locust",
+        "amount": 240
+      }
+    ]
+  }
+}

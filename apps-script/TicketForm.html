@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Request CEPTA Support</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+  :root {
+    --bg:#ffffff; --surface:#f7f5fb; --raised:#ffffff;
+    --fg:#1c1527; --muted:#5d556e; --line:#e0dcea;
+    --deep:#2d1b5e; --deep-fg:#f0ebfa; --deep-dim:#c9bce6;
+    --accent:#6d28d9; --accent-soft:#f1ebfd; --accent-bright:#c4b0f0; --on-accent:#ffffff;
+    --ok:#1c6b4a; --bad:#a3203a; --bad-soft:#fdecef; --warn-soft:#fdf5e3; --warn:#8a5a0f;
+    --font-display:Archivo,"Helvetica Neue",Arial,sans-serif;
+    --font-body:"Public Sans","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#121018; --surface:#1a1624; --raised:#201b2d;
+      --fg:#ece8f5; --muted:#a79dbd; --line:#2e2740;
+      --deep:#1a1030; --deep-dim:#c2b5e0;
+      --accent:#a78bfa; --accent-soft:#241a3d; --accent-bright:#c4b5fd; --on-accent:#1a0f2e;
+      --ok:#5cc295; --bad:#f08a9b; --bad-soft:#2a1419; --warn-soft:#2a2314; --warn:#e9c173;
+      color-scheme: dark;
+    }
+  }
+
+  * { box-sizing:border-box; }
+  html, body { margin:0; }
+  body { background:var(--bg); color:var(--fg); font-family:var(--font-body); font-size:16px; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:720px; margin:0 auto; padding-left:16px; padding-right:16px; }
+  h1,h2,h3,legend { font-family:var(--font-display); margin:0; }
+  p { margin:0; }
+
+  header { background:var(--deep); color:var(--deep-fg); }
+  header .wrap { padding-block:2.1rem 1.9rem; }
+  .eyebrow { font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; font-weight:700; color:var(--accent-bright); }
+  h1 { font-size:clamp(1.8rem,5.5vw,2.5rem); font-variation-settings:"wdth" 112,"wght" 800; line-height:1.02; letter-spacing:-.02em; margin:.5rem 0 .7rem; }
+  header p { color:var(--deep-dim); max-width:52ch; }
+  .whoami { display:flex; align-items:center; gap:.6rem; margin-top:1.4rem; padding-top:1.2rem; border-top:1px solid rgba(255,255,255,.15); font-size:.88rem; color:var(--deep-dim); flex-wrap:wrap; }
+  .whoami strong { color:var(--deep-fg); font-weight:600; overflow-wrap:anywhere; }
+
+  main { padding-bottom:3rem; }
+
+  /* Type chooser */
+  .types { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:1rem; list-style:none; padding:0; margin:2.2rem 0 0; }
+  .type { background:var(--raised); border:1px solid var(--line); border-radius:14px; padding:1.5rem; display:flex; flex-direction:column; min-width:0; }
+  .type .tnum { font-size:.7rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--accent); }
+  .type h2 { font-size:1.25rem; font-variation-settings:"wght" 700; margin:.5rem 0; line-height:1.2; }
+  .type p { font-size:.93rem; color:var(--muted); }
+  .type ul { list-style:none; padding:0; margin:1.1rem 0 1.4rem; display:grid; gap:.45rem; }
+  .type li { font-size:.87rem; display:flex; gap:.6rem; align-items:baseline; }
+  .dot { width:5px; height:5px; border-radius:50%; background:var(--accent); flex:none; }
+  .type button { margin-top:auto; align-self:flex-start; }
+
+  .backlink { background:none; border:0; color:var(--accent); font:inherit; font-size:.9rem; cursor:pointer; padding:1.6rem 0 0; display:inline-flex; gap:.4rem; align-items:center; }
+
+  fieldset { border:0; padding:0; margin:0 0 1.6rem; }
+  legend { font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; font-weight:700; color:var(--accent); padding:0; margin-bottom:1rem; }
+  .formhead { padding-top:1.8rem; margin-bottom:1.6rem; }
+  .formhead h2 { font-size:clamp(1.5rem,4.5vw,2rem); font-variation-settings:"wght" 700; letter-spacing:-.015em; line-height:1.1; }
+  .formhead p { color:var(--muted); margin-top:.5rem; }
+
+  .field { margin-bottom:1.1rem; }
+  .field label { display:block; font-weight:600; font-size:.95rem; margin-bottom:.35rem; }
+  .field .hint { display:block; font-weight:400; color:var(--muted); font-size:.85rem; margin-top:.1rem; }
+  .req { color:var(--accent); font-weight:700; }
+
+  input[type=text],input[type=url],input[type=number],input[type=date],input[type=email],select,textarea {
+    width:100%; font:inherit; font-size:1rem; color:var(--fg); background:var(--raised);
+    border:1px solid var(--line); border-radius:10px; padding:.7rem .85rem;
+  }
+  textarea { min-height:104px; resize:vertical; }
+  input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  [aria-invalid=true] { border-color:var(--bad); }
+  .err { color:var(--bad); font-size:.85rem; margin-top:.3rem; display:none; }
+  .err.show { display:block; }
+
+  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1.1rem; }
+  .row > * { min-width:0; }
+
+  .check { display:flex; gap:.7rem; align-items:flex-start; margin-bottom:.9rem; }
+  .check input { margin-top:.35rem; flex:none; width:18px; height:18px; accent-color:var(--accent); }
+  .check label { font-weight:400; font-size:.93rem; margin:0; }
+
+  .radios { display:grid; gap:.6rem; }
+  .radio { display:flex; gap:.7rem; align-items:flex-start; background:var(--raised); border:1px solid var(--line); border-radius:10px; padding:.85rem 1rem; cursor:pointer; }
+  .radio input { margin-top:.3rem; flex:none; width:18px; height:18px; accent-color:var(--accent); }
+  .radio .rtext { min-width:0; }
+  .radio .rtitle { font-weight:600; font-size:.95rem; }
+  .radio .rdesc { font-size:.85rem; color:var(--muted); }
+
+  .total { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; flex-wrap:wrap; background:var(--accent-soft); border-radius:10px; padding:.9rem 1.1rem; margin-top:.3rem; }
+  .total .tlabel { font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; font-weight:700; color:var(--accent); }
+  .total .tvalue { font-family:var(--font-display); font-variation-settings:"wght" 700; font-size:1.5rem; font-variant-numeric:tabular-nums; }
+  .total .tsub { flex-basis:100%; font-size:.85rem; color:var(--muted); }
+
+  details { border:1px solid var(--line); border-radius:12px; background:var(--surface); margin-bottom:1.6rem; }
+  summary { cursor:pointer; padding:1rem 1.2rem; font-family:var(--font-display); font-variation-settings:"wght" 600; font-size:1rem; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:"+"; font-size:1.3rem; color:var(--accent); line-height:1; }
+  details[open] summary::after { content:"\2212"; }
+  details .inner { padding:0 1.2rem 1.2rem; }
+  summary .shint { font-weight:400; font-family:var(--font-body); font-size:.85rem; color:var(--muted); }
+
+  .actions { display:flex; gap:.8rem; align-items:center; flex-wrap:wrap; margin-top:1.8rem; }
+  button { font-family:var(--font-display); font-variation-settings:"wght" 700; font-size:1rem; background:var(--accent); color:var(--on-accent); border:0; border-radius:10px; padding:.85rem 1.5rem; cursor:pointer; }
+  button:hover:not(:disabled) { filter:brightness(1.08); }
+  button:disabled { opacity:.55; cursor:default; }
+  .actions .note { font-size:.88rem; color:var(--muted); }
+
+  .banner { border-radius:12px; padding:1.15rem 1.3rem; margin-bottom:1.6rem; }
+  .banner h2 { font-size:1.1rem; font-variation-settings:"wght" 700; margin-bottom:.4rem; }
+  .banner p { font-size:.93rem; }
+  .banner.bad { background:var(--bad-soft); color:var(--bad); }
+  .banner.warn { background:var(--warn-soft); color:var(--warn); }
+  .banner.bad p, .banner.warn p { color:inherit; }
+
+  .done { padding-block:3rem; }
+  .done .tick { width:52px; height:52px; border-radius:50%; background:var(--ok); color:#fff; display:grid; place-items:center; font-size:1.6rem; margin-bottom:1.2rem; }
+  .done h2 { font-size:clamp(1.6rem,5vw,2.1rem); font-variation-settings:"wght" 700; letter-spacing:-.015em; }
+  .done .ticket { display:inline-block; font-family:var(--font-display); font-variation-settings:"wght" 700; font-size:1.1rem; background:var(--accent-soft); color:var(--accent); border-radius:8px; padding:.45rem .9rem; margin:1rem 0; letter-spacing:.04em; }
+  .done p { color:var(--muted); max-width:54ch; }
+  .done .again { margin-top:1.8rem; }
+
+  .hidden { display:none !important; }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">CEPTA &middot; District 165</div>
+    <h1 id="page-title">Request support</h1>
+    <p id="page-sub">Two ways staff get money from CEPTA. Pick the one that fits what you need.</p>
+    <div class="whoami"><span>Signed in as <strong id="who">&hellip;</strong></span></div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <div id="preview" class="banner warn hidden" role="status">
+      <h2>Preview mode</h2>
+      <p>This page isn't connected to Apps Script, so nothing can be submitted. That's expected if you opened the file directly &mdash; deploy it as a web app and open the <code>/exec</code> URL to use it for real.</p>
+    </div>
+
+    <div id="blocked" class="banner bad hidden" role="alert">
+      <h2>District sign-in required</h2>
+      <p id="blocked-msg">This form is limited to @marengo165.org accounts. Sign in with your district Google account and reload this page.</p>
+    </div>
+
+    <!-- ---------------- Chooser ---------------- -->
+    <ul class="types" id="chooser">
+      <li class="type">
+        <div class="tnum">Form 1</div>
+        <h2>Classroom Dollars</h2>
+        <p>Your $6 per homeroom student. Buy what your classroom needs, keep the receipts, claim it back.</p>
+        <ul>
+          <li><span class="dot" aria-hidden="true"></span>One claim per teacher per school year</li>
+          <li><span class="dot" aria-hidden="true"></span>Receipts must cover only what you're claiming</li>
+          <li><span class="dot" aria-hidden="true"></span>No homeroom? Use Form 2</li>
+        </ul>
+        <button type="button" data-go="classroom">Claim classroom dollars</button>
+      </li>
+      <li class="type">
+        <div class="tnum">Form 2</div>
+        <h2>Staff Financial Request</h2>
+        <p>Anything beyond classroom dollars &mdash; supplies, games, software, books, equipment, activity materials.</p>
+        <ul>
+          <li><span class="dot" aria-hidden="true"></span>Principal approves it first</li>
+          <li><span class="dot" aria-hidden="true"></span>Use your classroom dollars before requesting more</li>
+          <li><span class="dot" aria-hidden="true"></span>Reviewed at the next CEPTA meeting</li>
+        </ul>
+        <button type="button" data-go="funding">Submit a funding request</button>
+      </li>
+    </ul>
+
+    <!-- ---------------- Form 1: Classroom Dollars ---------------- -->
+    <form id="form-classroom" class="hidden" novalidate>
+      <button type="button" class="backlink" data-back>&larr; Both forms</button>
+      <div class="formhead">
+        <h2>Classroom Dollars</h2>
+        <p>One claim per teacher per school year. Hand your receipts to a CEPTA officer or your school office &mdash; this form records the claim, the receipts settle it.</p>
+      </div>
+
+      <fieldset>
+        <legend>About you</legend>
+        <div class="field">
+          <label for="c_name">Your name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="c_name" autocomplete="name" maxlength="120">
+          <div class="err" id="err-c_name">Please enter your name.</div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="c_school">School <span class="req" aria-hidden="true">*</span></label>
+            <select id="c_school">
+              <option value="">Choose&hellip;</option>
+              <option>Locust</option><option>Grant</option><option>MCMS</option>
+            </select>
+            <div class="err" id="err-c_school">Choose your school.</div>
+          </div>
+          <div class="field">
+            <label for="c_grade">Grade / department <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="c_grade" maxlength="120">
+            <div class="err" id="err-c_grade">Please add your grade or department.</div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Your claim</legend>
+        <div class="row">
+          <div class="field">
+            <label for="c_students">Students in your homeroom <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" id="c_students" min="1" step="1" inputmode="numeric">
+            <div class="err" id="err-c_students">Enter your homeroom count.</div>
+          </div>
+          <div class="field">
+            <label for="c_receipts">Total of your receipts <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" id="c_receipts" min="0" step="0.01" inputmode="decimal">
+            <div class="err" id="err-c_receipts">Enter the receipt total.</div>
+          </div>
+        </div>
+        <div class="total" aria-live="polite">
+          <span class="tlabel">Your allocation</span>
+          <span class="tvalue" id="c_allocation">&mdash;</span>
+          <span class="tsub" id="c_note">$6 per homeroom student.</span>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Before you send</legend>
+        <div class="check">
+          <input type="checkbox" id="c_only">
+          <label for="c_only">My receipts cover <strong>only</strong> the items I'm claiming &mdash; nothing personal or unrelated is mixed in. <span class="req" aria-hidden="true">*</span></label>
+        </div>
+        <div class="err" id="err-c_only" style="margin-top:-.5rem">Please confirm this.</div>
+        <div class="check">
+          <input type="checkbox" id="c_once">
+          <label for="c_once">This is my <strong>only</strong> classroom dollars claim this school year. <span class="req" aria-hidden="true">*</span></label>
+        </div>
+        <div class="err" id="err-c_once" style="margin-top:-.5rem">Please confirm this.</div>
+        <div class="field" style="margin-top:1.1rem">
+          <label for="c_notes">Anything CEPTA should know <span class="hint">Optional.</span></label>
+          <textarea id="c_notes" maxlength="1500"></textarea>
+        </div>
+      </fieldset>
+
+      <div class="actions">
+        <button type="submit">Send claim</button>
+        <span class="note status">A copy comes back to your inbox.</span>
+      </div>
+    </form>
+
+    <!-- ---------------- Form 2: Staff Financial Request ---------------- -->
+    <form id="form-funding" class="hidden" novalidate>
+      <button type="button" class="backlink" data-back>&larr; Both forms</button>
+      <div class="formhead">
+        <h2>Staff Financial Request</h2>
+        <p>One item or project per request. Your principal approves it before it reaches CEPTA, and it's reviewed at the next monthly meeting.</p>
+      </div>
+
+      <div class="banner warn">
+        <h2>Don't buy it yet</h2>
+        <p>Purchases made before CEPTA approves them are not guaranteed to be reimbursed. Classroom dollars should be used up before requesting additional funds.</p>
+      </div>
+
+      <fieldset>
+        <legend>About you</legend>
+        <div class="field">
+          <label for="f_name">Your name <span class="req" aria-hidden="true">*</span></label>
+          <input type="text" id="f_name" autocomplete="name" maxlength="120">
+          <div class="err" id="err-f_name">Please enter your name.</div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="f_school">School <span class="req" aria-hidden="true">*</span></label>
+            <select id="f_school">
+              <option value="">Choose&hellip;</option>
+              <option>Locust</option><option>Grant</option><option>MCMS</option><option>District-wide</option>
+            </select>
+            <div class="err" id="err-f_school">Choose a school.</div>
+          </div>
+          <div class="field">
+            <label for="f_grade">Grade / department <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="f_grade" maxlength="120">
+            <div class="err" id="err-f_grade">Please add your grade or department.</div>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f_contact">Where should we reply?
+            <span class="hint">Leave blank to use your district email.</span>
+          </label>
+          <input type="text" id="f_contact" maxlength="160" placeholder="Email or phone">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>What you're asking for</legend>
+        <div class="field">
+          <label for="f_item">What is it? <span class="req" aria-hidden="true">*</span>
+            <span class="hint">Name the item the way you'd search for it.</span>
+          </label>
+          <input type="text" id="f_item" maxlength="200">
+          <div class="err" id="err-f_item">Please name the item.</div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="f_vendor">Vendor <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="f_vendor" maxlength="200">
+            <div class="err" id="err-f_vendor">Where would this be bought?</div>
+          </div>
+          <div class="field">
+            <label for="f_url">Link or quote <span class="hint">Optional but helpful.</span></label>
+            <input type="url" id="f_url" placeholder="https://" maxlength="500">
+            <div class="err" id="err-f_url">That doesn't look like a web address.</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="f_price">Price each <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" id="f_price" min="0" step="0.01" inputmode="decimal">
+            <div class="err" id="err-f_price">Enter a price.</div>
+          </div>
+          <div class="field">
+            <label for="f_qty">Quantity <span class="req" aria-hidden="true">*</span></label>
+            <input type="number" id="f_qty" min="1" step="1" value="1" inputmode="numeric">
+            <div class="err" id="err-f_qty">Enter a quantity.</div>
+          </div>
+        </div>
+        <div class="total" aria-live="polite">
+          <span class="tlabel">Amount requested</span>
+          <span class="tvalue" id="f_total">&mdash;</span>
+        </div>
+        <div class="field" style="margin-top:1.1rem">
+          <label for="f_students">Students this will benefit <span class="req" aria-hidden="true">*</span></label>
+          <input type="number" id="f_students" min="1" step="1" inputmode="numeric">
+          <div class="err" id="err-f_students">Roughly how many students?</div>
+        </div>
+        <div class="field">
+          <label for="f_justification">What will the money be spent on, and why? <span class="req" aria-hidden="true">*</span>
+            <span class="hint">A couple of sentences. What will students do with it?</span>
+          </label>
+          <textarea id="f_justification" maxlength="2000"></textarea>
+          <div class="err" id="err-f_justification">Please add a short reason.</div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Principal approval</legend>
+        <div class="row">
+          <div class="field">
+            <label for="f_principal">Principal's name <span class="req" aria-hidden="true">*</span></label>
+            <input type="text" id="f_principal" maxlength="120">
+            <div class="err" id="err-f_principal">Who approved this?</div>
+          </div>
+          <div class="field">
+            <label for="f_principalEmail">Principal's email <span class="req" aria-hidden="true">*</span>
+              <span class="hint">They're copied on this request.</span>
+            </label>
+            <input type="email" id="f_principalEmail" maxlength="160" autocomplete="off">
+            <div class="err" id="err-f_principalEmail">Enter a valid district email.</div>
+          </div>
+        </div>
+        <div class="check">
+          <input type="checkbox" id="f_approved">
+          <label for="f_approved">My principal has approved this request. <span class="req" aria-hidden="true">*</span></label>
+        </div>
+        <div class="err" id="err-f_approved" style="margin-top:-.5rem">Principal approval is required before CEPTA can review this.</div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Classroom dollars</legend>
+        <div class="field">
+          <label for="f_classroomUsed">Have you used your classroom dollars this year? <span class="req" aria-hidden="true">*</span></label>
+          <select id="f_classroomUsed">
+            <option value="">Choose&hellip;</option>
+            <option>Yes &mdash; already claimed and spent</option>
+            <option>No &mdash; I don't have a homeroom class</option>
+            <option>Not yet &mdash; this is a separate need</option>
+          </select>
+          <div class="err" id="err-f_classroomUsed">Please answer this.</div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>If approved</legend>
+        <div class="radios">
+          <label class="radio">
+            <input type="radio" name="f_fulfil" value="CEPTA buys directly">
+            <span class="rtext"><span class="rtitle">CEPTA buys it directly</span>
+              <span class="rdesc">CEPTA places the order. Nothing comes out of your pocket.</span></span>
+          </label>
+          <label class="radio">
+            <input type="radio" name="f_fulfil" value="I purchase and submit for reimbursement">
+            <span class="rtext"><span class="rtitle">I'll buy it and submit for reimbursement</span>
+              <span class="rdesc">You pay up front and send receipts in afterward.</span></span>
+          </label>
+        </div>
+        <div class="err" id="err-f_fulfil">Pick one.</div>
+      </fieldset>
+
+      <details>
+        <summary><span>Add more detail <span class="shint">&mdash; optional, but it helps your case</span></span></summary>
+        <div class="inner">
+          <div class="row">
+            <div class="field">
+              <label for="f_category">Category</label>
+              <select id="f_category">
+                <option value="">Choose&hellip;</option>
+                <option>Classroom supplies</option>
+                <option>Games &amp; activities</option>
+                <option>Software or subscription</option>
+                <option>Technology &amp; devices</option>
+                <option>Books &amp; curriculum</option>
+                <option>Event or field trip materials</option>
+                <option>Furniture</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="f_neededBy">Needed by</label>
+              <input type="date" id="f_neededBy">
+            </div>
+          </div>
+          <div class="field">
+            <label for="f_recurring">One-time or recurring?</label>
+            <select id="f_recurring">
+              <option value="">Choose&hellip;</option>
+              <option>One-time purchase</option>
+              <option>Annual subscription or renewal</option>
+              <option>Consumable &mdash; will need replacing</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f_notes">Anything else
+              <span class="hint">Alternatives you considered, shipping or tax, a cheaper second choice if this one is too much.</span>
+            </label>
+            <textarea id="f_notes" maxlength="2000"></textarea>
+          </div>
+        </div>
+      </details>
+
+      <div class="actions">
+        <button type="submit">Send request</button>
+        <span class="note status">A copy goes to you and your principal.</span>
+      </div>
+    </form>
+
+    <!-- ---------------- Confirmation ---------------- -->
+    <div id="done" class="done hidden">
+      <div class="tick" aria-hidden="true">&#10003;</div>
+      <h2>Request sent</h2>
+      <div class="ticket" id="ticket-id">&mdash;</div>
+      <p id="done-msg">CEPTA has it, and a copy is on its way to your inbox.</p>
+      <div class="again"><button type="button" id="again">Submit another request</button></div>
+    </div>
+
+  </div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var INITIAL_TYPE = "<?= initialType ?>";
+  var allowed = false;
+  var current = null;
+
+  /* google.script.run only exists when Apps Script's HtmlService serves this
+     page. Opened any other way (a local file, a static host), it is undefined,
+     so every call goes through here instead of throwing. */
+  var HAS_SERVER = (function () {
+    try { return typeof google !== "undefined" && !!(google.script && google.script.run); }
+    catch (e) { return false; }
+  })();
+
+  function callServer(method, arg, onOk, onFail) {
+    if (!HAS_SERVER) {
+      onFail(new Error("Not connected to Apps Script. This page must be opened from its web app URL."));
+      return;
+    }
+    var runner = google.script.run.withSuccessHandler(onOk).withFailureHandler(onFail);
+    if (arg === undefined) runner[method]();
+    else runner[method](arg);
+  }
+
+  var SPEC = {
+    classroom: {
+      form: "form-classroom",
+      title: "Classroom Dollars",
+      sub: "Claim your $6 per homeroom student.",
+      required: ["c_name", "c_school", "c_grade", "c_students", "c_receipts"],
+      checks: ["c_only", "c_once"],
+      fields: ["c_name", "c_school", "c_grade", "c_students", "c_receipts", "c_notes"]
+    },
+    funding: {
+      form: "form-funding",
+      title: "Staff Financial Request",
+      sub: "For anything beyond classroom dollars.",
+      required: ["f_name", "f_school", "f_grade", "f_item", "f_vendor", "f_price",
+                 "f_qty", "f_students", "f_justification", "f_principal",
+                 "f_principalEmail", "f_classroomUsed"],
+      checks: ["f_approved"],
+      radios: ["f_fulfil"],
+      fields: ["f_name", "f_school", "f_grade", "f_contact", "f_item", "f_vendor", "f_url",
+               "f_price", "f_qty", "f_students", "f_justification", "f_principal",
+               "f_principalEmail", "f_classroomUsed", "f_category", "f_neededBy",
+               "f_recurring", "f_notes"]
+    }
+  };
+
+  function el(id) { return document.getElementById(id); }
+  function val(id) { var f = el(id); return f ? String(f.value || "").trim() : ""; }
+
+  function money(n) {
+    try { return n.toLocaleString("en-US", { style: "currency", currency: "USD" }); }
+    catch (e) { return "$" + n.toFixed(2); }
+  }
+
+  function showError(id, show) {
+    var f = el(id), e = el("err-" + id);
+    if (f && f.type !== "checkbox" && f.type !== "radio") f.setAttribute("aria-invalid", show ? "true" : "false");
+    if (e) e.classList.toggle("show", !!show);
+  }
+
+  /* ---- live totals ---- */
+
+  function updateClassroom() {
+    var students = parseInt(val("c_students"), 10);
+    var receipts = parseFloat(val("c_receipts"));
+    var out = el("c_allocation"), note = el("c_note");
+
+    if (!isFinite(students) || students < 1) {
+      out.textContent = "\u2014";
+      note.textContent = "$6 per homeroom student.";
+      return;
+    }
+    var allocation = students * 6;
+    out.textContent = money(allocation);
+
+    if (!isFinite(receipts)) {
+      note.textContent = students + " students \u00d7 $6.";
+    } else if (receipts > allocation) {
+      note.textContent = "Your receipts total " + money(receipts) + ", which is " +
+        money(receipts - allocation) + " over your allocation. CEPTA reimburses up to " +
+        money(allocation) + ".";
+    } else {
+      note.textContent = "Your receipts total " + money(receipts) + ", leaving " +
+        money(allocation - receipts) + " unclaimed. Unclaimed allocation does not roll over.";
+    }
+  }
+
+  function updateFunding() {
+    var price = parseFloat(val("f_price"));
+    var qty = parseInt(val("f_qty"), 10);
+    el("f_total").textContent =
+      (isFinite(price) && isFinite(qty) && price >= 0 && qty > 0) ? money(price * qty) : "\u2014";
+  }
+
+  /* ---- navigation ---- */
+
+  function go(type) {
+    var spec = SPEC[type];
+    if (!spec) return;
+    current = type;
+    el("chooser").classList.add("hidden");
+    el("done").classList.add("hidden");
+    Object.keys(SPEC).forEach(function (k) { el(SPEC[k].form).classList.add("hidden"); });
+    el(spec.form).classList.remove("hidden");
+    el("page-title").textContent = spec.title;
+    el("page-sub").textContent = spec.sub;
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  function home() {
+    current = null;
+    Object.keys(SPEC).forEach(function (k) { el(SPEC[k].form).classList.add("hidden"); });
+    el("done").classList.add("hidden");
+    el("chooser").classList.remove("hidden");
+    el("page-title").textContent = "Request support";
+    el("page-sub").textContent = "Two ways staff get money from CEPTA. Pick the one that fits what you need.";
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
+  /* ---- validation ---- */
+
+  function validate(spec) {
+    var firstBad = null;
+
+    spec.required.forEach(function (id) {
+      var v = val(id);
+      var bad = !v;
+      if (!bad && (id === "c_students" || id === "f_qty" || id === "f_students")) bad = !(parseInt(v, 10) >= 1);
+      if (!bad && (id === "c_receipts" || id === "f_price")) bad = !(parseFloat(v) >= 0);
+      if (!bad && id === "f_principalEmail") bad = !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v);
+      showError(id, bad);
+      if (bad && !firstBad) firstBad = el(id);
+    });
+
+    (spec.checks || []).forEach(function (id) {
+      var bad = !el(id).checked;
+      showError(id, bad);
+      if (bad && !firstBad) firstBad = el(id);
+    });
+
+    (spec.radios || []).forEach(function (name) {
+      var bad = !document.querySelector('input[name="' + name + '"]:checked');
+      var e = el("err-" + name);
+      if (e) e.classList.toggle("show", bad);
+      if (bad && !firstBad) firstBad = document.querySelector('input[name="' + name + '"]');
+    });
+
+    if (spec.form === "form-funding") {
+      var u = val("f_url");
+      var ubad = !!u && !/^https?:\/\/\S+\.\S+/i.test(u);
+      showError("f_url", ubad);
+      if (ubad && !firstBad) firstBad = el("f_url");
+    }
+
+    if (firstBad) {
+      firstBad.focus();
+      firstBad.scrollIntoView({ block: "center", behavior: "smooth" });
+      return false;
+    }
+    return true;
+  }
+
+  function collect(type) {
+    var spec = SPEC[type];
+    var out = { type: type };
+    spec.fields.forEach(function (id) { out[id.slice(2)] = val(id); });
+    (spec.checks || []).forEach(function (id) { out[id.slice(2)] = el(id).checked; });
+    (spec.radios || []).forEach(function (name) {
+      var picked = document.querySelector('input[name="' + name + '"]:checked');
+      out[name.slice(2)] = picked ? picked.value : "";
+    });
+    return out;
+  }
+
+  /* ---- submit ---- */
+
+  function statusEl(form) { return form.querySelector(".status"); }
+
+  function wire(type) {
+    var spec = SPEC[type];
+    var form = el(spec.form);
+    var btn = form.querySelector('button[type="submit"]');
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!allowed) { el("blocked").scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+      if (!validate(spec)) return;
+
+      btn.disabled = true;
+      var label = btn.textContent;
+      btn.textContent = "Sending\u2026";
+      statusEl(form).textContent = "Sending\u2026";
+
+      callServer("submitRequest", collect(type), function (res) {
+          btn.disabled = false;
+          btn.textContent = label;
+          if (!res || !res.ok) {
+            statusEl(form).textContent = (res && res.message) || "Something went wrong. Please try again.";
+            return;
+          }
+          form.classList.add("hidden");
+          el("ticket-id").textContent = res.ticketId || "";
+          if (res.message) el("done-msg").textContent = res.message;
+          el("done").classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }, function (err) {
+          btn.disabled = false;
+          btn.textContent = label;
+          statusEl(form).textContent = "Couldn't send: " +
+            (err && err.message ? err.message : "unknown error") +
+            ". Your answers are still here \u2014 try again in a moment.";
+        });
+    });
+
+    spec.required.concat(spec.checks || []).forEach(function (id) {
+      var f = el(id);
+      if (f) f.addEventListener("input", function () { showError(id, false); });
+      if (f && f.type === "checkbox") f.addEventListener("change", function () { showError(id, false); });
+    });
+    (spec.radios || []).forEach(function (name) {
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="' + name + '"]'), function (r) {
+        r.addEventListener("change", function () {
+          var e = el("err-" + name); if (e) e.classList.remove("show");
+        });
+      });
+    });
+  }
+
+  Object.keys(SPEC).forEach(wire);
+
+  Array.prototype.forEach.call(document.querySelectorAll("[data-go]"), function (b) {
+    b.addEventListener("click", function () { go(b.getAttribute("data-go")); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-back]"), function (b) {
+    b.addEventListener("click", home);
+  });
+
+  el("c_students").addEventListener("input", updateClassroom);
+  el("c_receipts").addEventListener("input", updateClassroom);
+  el("f_price").addEventListener("input", updateFunding);
+  el("f_qty").addEventListener("input", updateFunding);
+
+  el("again").addEventListener("click", function () {
+    Object.keys(SPEC).forEach(function (k) { el(SPEC[k].form).reset(); });
+    updateClassroom();
+    updateFunding();
+    home();
+  });
+
+  /* The server decides whether a submission is accepted; this only sets the UI. */
+  function disableSubmits() {
+    Array.prototype.forEach.call(document.querySelectorAll('button[type="submit"]'), function (b) { b.disabled = true; });
+  }
+
+  if (!HAS_SERVER) {
+    el("preview").classList.remove("hidden");
+    el("who").textContent = "preview \u2014 not signed in";
+    disableSubmits();
+  } else {
+    callServer("getViewer", undefined, function (info) {
+      allowed = !!(info && info.allowed);
+      el("who").textContent = (info && info.email) || "not signed in";
+      if (!allowed) {
+        el("blocked").classList.remove("hidden");
+        if (info && info.message) el("blocked-msg").textContent = info.message;
+        disableSubmits();
+      }
+    }, function (err) {
+      el("who").textContent = "unknown";
+      el("blocked").classList.remove("hidden");
+      el("blocked-msg").textContent = "Couldn't confirm your district account: " +
+        (err && err.message ? err.message : "unknown error") + " Reload the page to try again.";
+      disableSubmits();
+    });
+  }
+
+  /* Apps Script serves this page inside a sandboxed iframe, so the outer
+     ?type= is invisible here. The server injects it instead. */
+  if (INITIAL_TYPE && SPEC[INITIAL_TYPE]) go(INITIAL_TYPE);
+
+  updateClassroom();
+  updateFunding();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CEPTA — Marengo Union Elementary CSD #165</title>
+<meta name="description" content="CEPTA is the parent-and-teacher group serving Locust Elementary, Grant Intermediate and Marengo Community Middle School in Marengo, IL. Meeting schedule, officers, fundraisers, staff support requests, and news.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: violet hero, sticky tab bar, three hash-routed panels.
+     Three school colors stay distinct from the violet system so a building
+     can always be identified at a glance. */
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f5fb;
+    --raised: #ffffff;
+    --fg: #1c1527;
+    --muted: #5d556e;
+    --line: #e0dcea;
+    --deep: #2d1b5e;
+    --deep-fg: #f0ebfa;
+    --deep-dim: #c9bce6;
+    --deep-faint: #9d8dc4;
+    --deep-line: #46307d;
+    --accent: #6d28d9;
+    --accent-soft: #f1ebfd;
+    --accent-bright: #c4b0f0;
+    --on-accent: #ffffff;
+    --locust: #c2410c;
+    --grant: #15803d;
+    --mcms: #0369a1;
+    --ok: #1c6b4a;
+    --font-display: Archivo, "Helvetica Neue", Arial, sans-serif;
+    --font-body: "Public Sans", "Segoe UI", system-ui, -apple-system, Helvetica, Arial, sans-serif;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121018; --surface: #1a1624; --raised: #201b2d;
+      --fg: #ece8f5; --muted: #a79dbd; --line: #2e2740;
+      --deep: #1a1030; --deep-fg: #ece8f5; --deep-dim: #c2b5e0; --deep-faint: #9385b8; --deep-line: #3a2a66;
+      --accent: #a78bfa; --accent-soft: #241a3d; --accent-bright: #c4b5fd; --on-accent: #1a0f2e;
+      --locust: #ea580c; --grant: #16a34a; --mcms: #3b82f6; --ok: #5cc295;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121018; --surface: #1a1624; --raised: #201b2d;
+    --fg: #ece8f5; --muted: #a79dbd; --line: #2e2740;
+    --deep: #1a1030; --deep-fg: #ece8f5; --deep-dim: #c2b5e0; --deep-faint: #9385b8; --deep-line: #3a2a66;
+    --accent: #a78bfa; --accent-soft: #241a3d; --accent-bright: #c4b5fd; --on-accent: #1a0f2e;
+    --locust: #ea580c; --grant: #16a34a; --mcms: #3b82f6; --ok: #5cc295;
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg); color: var(--fg);
+    font-family: var(--font-body); font-size: 16px; line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; }
+  .wrap {
+    max-width: 880px; margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+  p { margin: 0; }
+  a { color: inherit; }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--accent); color: var(--on-accent); padding: 0.7rem 1rem; z-index: 30; border-radius: 0 0 8px 0; }
+  .skip:focus { left: 0; }
+  .eyebrow { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; font-weight: 700; }
+
+  /* Hero */
+  .hero { background: var(--deep); color: var(--deep-fg); }
+  .hero .wrap { padding-block: calc(env(safe-area-inset-top, 0px) + 2.4rem) 0; }
+  .hero .crumb { font-size: 0.78rem; color: var(--deep-faint); margin-bottom: 1.8rem; }
+  .hero .eyebrow { color: var(--accent-bright); }
+  h1 { font-size: clamp(3rem, 13vw, 6rem); font-variation-settings: "wdth" 115, "wght" 800; line-height: 0.88; letter-spacing: -0.02em; margin: 0.5rem 0 1rem; }
+  .hero .lede { font-size: clamp(1.02rem, 2.4vw, 1.18rem); color: var(--deep-dim); max-width: 54ch; margin-bottom: 2rem; }
+  .schools { display: flex; flex-wrap: wrap; gap: 0; list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--deep-line); }
+  .schools li { flex: 1 1 180px; min-width: 0; padding: 1rem 1.2rem 1.2rem 0; border-bottom: 4px solid var(--sc, var(--deep-line)); }
+  .schools .sname { font-family: var(--font-display); font-variation-settings: "wght" 700; font-size: 1.08rem; }
+  .schools .sgrade { font-size: 0.8rem; color: var(--deep-faint); margin-top: 0.1rem; }
+
+  /* Tab bar */
+  .tabbar { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .tabbar .wrap { display: flex; gap: 0.25rem; overflow-x: auto; scrollbar-width: none; }
+  .tabbar .wrap::-webkit-scrollbar { display: none; }
+  .tab {
+    appearance: none; background: none; border: 0; cursor: pointer;
+    font-family: var(--font-display); font-variation-settings: "wght" 600;
+    font-size: 0.98rem; color: var(--muted); white-space: nowrap;
+    padding: 1rem 0.9rem; border-bottom: 3px solid transparent; margin-bottom: -1px;
+    text-decoration: none; display: inline-block;
+  }
+  .tab:hover { color: var(--fg); }
+  .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* Facts strip. Note: these live in CSS, not inline styles -- an inline
+     margin:0 here overrides .wrap's margin:0 auto and shunts the strip left. */
+  .facts { background: var(--surface); border-bottom: 1px solid var(--line); }
+  .facts .wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 0 1.2rem; padding-block: 0.3rem 0.4rem; }
+  .facts .f { padding: 1.1rem 0 1.2rem; min-width: 0; }
+  .facts dt { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .facts dd { margin: 0.3rem 0 0; font-family: var(--font-display); font-variation-settings: "wght" 600; font-size: 1.06rem; line-height: 1.3; }
+
+  /* Sections */
+  section .wrap, .panel > .wrap { padding-block: 3rem; }
+  .band { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .shead { margin-bottom: 1.6rem; }
+  .shead .eyebrow { color: var(--accent); }
+  h2 { font-size: clamp(1.65rem, 4.4vw, 2.1rem); font-variation-settings: "wdth" 108, "wght" 700; letter-spacing: -0.015em; line-height: 1.1; margin-top: 0.45rem; }
+  .sub { color: var(--muted); max-width: 62ch; margin-top: 0.7rem; }
+
+  /* Officers */
+  .lead-officer { display: flex; align-items: center; gap: 1.1rem; flex-wrap: wrap; background: var(--raised); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 1.3rem 1.5rem; margin-bottom: 0.8rem; }
+  .mono { width: 52px; height: 52px; flex: none; border-radius: 50%; display: grid; place-items: center; font-family: var(--font-display); font-variation-settings: "wght" 700; font-size: 1.02rem; background: var(--accent); color: var(--on-accent); }
+  .otext { min-width: 0; }
+  .lead-officer .role { font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  .lead-officer .name { font-family: var(--font-display); font-variation-settings: "wght" 700; font-size: 1.5rem; line-height: 1.2; margin-top: 0.15rem; }
+  .officers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; list-style: none; padding: 0; margin: 0; }
+  @media (max-width: 540px) { .officers { grid-template-columns: minmax(0, 1fr); } }
+  .officer { background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 1.15rem 1.25rem; min-width: 0; display: flex; align-items: center; gap: 0.85rem; }
+  .officer .mono { width: 40px; height: 40px; font-size: 0.82rem; background: var(--surface); color: var(--muted); border: 1px solid var(--line); }
+  .officer .role { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .officer .name { font-family: var(--font-display); font-variation-settings: "wght" 600; font-size: 1.12rem; line-height: 1.25; margin-top: 0.1rem; }
+
+  /* Meetings */
+  .meet-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(255px, 1fr)); gap: 1.8rem; align-items: start; }
+  .meet-grid > * { min-width: 0; }
+  .group-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 700; margin-bottom: 0.8rem; }
+  .sched { list-style: none; padding: 0; margin: 0; }
+  .sched li { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; padding: 0.7rem 0; border-bottom: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .sched li:last-child { border-bottom: 0; }
+  .sched .d { font-family: var(--font-display); font-variation-settings: "wght" 600; font-size: 1.02rem; }
+  .sched .t { color: var(--muted); font-size: 0.9rem; }
+  .sched .empty { display: block; color: var(--muted); font-size: 0.95rem; padding: 0.7rem 0; border: 0; }
+  .where { background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 1.3rem 1.4rem; }
+  .where h3 { font-size: 1.08rem; font-variation-settings: "wght" 700; margin-bottom: 0.6rem; }
+  .where p { color: var(--muted); font-size: 0.95rem; }
+  .where p + p { margin-top: 0.8rem; }
+
+  /* Funding + fundraisers */
+  .funds { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0 1.6rem; }
+  .funds li { padding: 0.8rem 0; border-bottom: 1px solid var(--line); min-width: 0; display: flex; gap: 0.75rem; align-items: baseline; }
+  .funds .bullet { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+  .fundraisers { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 0.8rem; list-style: none; padding: 0; margin: 0 0 2rem; }
+  .fundraisers:last-child { margin-bottom: 0; }
+  .fundraiser { background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 1.05rem 1.15rem; min-width: 0; position: relative; overflow: hidden; }
+  .fundraiser::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 4px; background: var(--fc, var(--muted)); }
+  .fundraiser .fname { font-family: var(--font-display); font-variation-settings: "wght" 700; font-size: 1.05rem; line-height: 1.25; }
+  .fundraiser .fwho { font-size: 0.82rem; color: var(--muted); margin-top: 0.25rem; }
+  .fundraiser .ftag { font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; color: var(--fc); margin-top: 0.5rem; }
+
+  /* Buttons */
+  .btn {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent); color: var(--on-accent);
+    font-family: var(--font-display); font-variation-settings: "wght" 700; font-size: 1rem;
+    padding: 0.85rem 1.4rem; border-radius: 10px; text-decoration: none; border: 0; cursor: pointer;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+  .btn[aria-disabled="true"] { opacity: 0.55; pointer-events: none; }
+
+  /* Request panel */
+  .steps { list-style: none; counter-reset: s; padding: 0; margin: 0 0 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1rem; }
+  .steps li { counter-increment: s; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem 1.3rem; min-width: 0; }
+  .steps li::before {
+    content: counter(s); display: grid; place-items: center;
+    width: 28px; height: 28px; border-radius: 50%;
+    background: var(--accent-soft); color: var(--accent);
+    font-family: var(--font-display); font-variation-settings: "wght" 700; font-size: 0.85rem;
+    margin-bottom: 0.7rem;
+  }
+  .steps h3 { font-size: 1.02rem; font-variation-settings: "wght" 700; margin-bottom: 0.35rem; }
+  .steps p { font-size: 0.92rem; color: var(--muted); }
+  .callout { background: var(--accent-soft); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 1.3rem 1.4rem; margin-bottom: 1.8rem; }
+  .callout h3 { font-size: 1.05rem; font-variation-settings: "wght" 700; margin-bottom: 0.45rem; }
+  .callout p { font-size: 0.95rem; color: var(--muted); }
+  .asks { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0 1.6rem; }
+  .asks li { padding: 0.65rem 0; border-bottom: 1px solid var(--line); min-width: 0; display: flex; gap: 0.7rem; align-items: baseline; font-size: 0.95rem; }
+  .asks .bullet { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); flex: none; }
+
+  /* News + events */
+  .events { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.8rem; }
+  .event { display: flex; gap: 1.1rem; background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.25rem; min-width: 0; align-items: flex-start; }
+  .datechip { flex: none; width: 58px; text-align: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent); padding: 0.5rem 0.2rem; }
+  .datechip .mo { font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; }
+  .datechip .dy { font-family: var(--font-display); font-variation-settings: "wght" 700; font-size: 1.4rem; line-height: 1.05; }
+  .event .etext { min-width: 0; }
+  .event .etitle { font-family: var(--font-display); font-variation-settings: "wght" 700; font-size: 1.08rem; line-height: 1.25; }
+  .event .emeta { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+  .event .edesc { font-size: 0.95rem; color: var(--muted); margin-top: 0.5rem; }
+  .updates { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.4rem; }
+  .update { border-left: 3px solid var(--line); padding-left: 1.1rem; min-width: 0; }
+  .update .udate { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .update .utitle { font-family: var(--font-display); font-variation-settings: "wght" 700; font-size: 1.15rem; line-height: 1.25; margin-top: 0.3rem; }
+  .update .ubody { color: var(--muted); margin-top: 0.4rem; }
+  .empty-state { color: var(--muted); font-size: 0.95rem; background: var(--raised); border: 1px dashed var(--line); border-radius: 12px; padding: 1.4rem; }
+
+  /* Budget dashboard */
+  .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0.8rem; list-style: none; padding: 0; margin: 0 0 2.4rem; }
+  .tile { background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem 1.3rem; min-width: 0; }
+  .tile.lead { border-left: 4px solid var(--accent); }
+  .tile dt { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+  .tile dd { margin: 0.45rem 0 0; font-family: var(--font-display); font-variation-settings: "wght" 700; font-size: 1.9rem; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .tile .tnote { font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; }
+
+  .bars { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
+  .bar-row { display: grid; grid-template-columns: minmax(96px, 1.1fr) minmax(0, 2.6fr) auto; gap: 0.9rem; align-items: center; padding: 0.3rem 0; min-width: 0; }
+  .bar-label { font-size: 0.92rem; min-width: 0; overflow-wrap: anywhere; }
+  .bar-track { background: var(--surface); border-radius: 4px; height: 20px; min-width: 0; }
+  :root[data-theme="dark"] .bar-track, .band .bar-track { background: var(--bg); }
+  .bar-fill { height: 100%; border-radius: 4px; background: var(--bar, var(--accent)); min-width: 3px; }
+  .bar-value { font-family: var(--font-display); font-variation-settings: "wght" 600; font-size: 0.92rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .chart-foot { font-size: 0.82rem; color: var(--muted); margin-top: 1rem; }
+
+  .split { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 2.4rem; align-items: start; }
+  .split > * { min-width: 0; }
+
+  .cd-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.8rem; list-style: none; padding: 0; margin: 0; }
+  .cd { background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.2rem; min-width: 0; }
+  .cd .cdname { display: flex; align-items: center; gap: 0.5rem; font-family: var(--font-display); font-variation-settings: "wght" 700; font-size: 1.05rem; }
+  .cd .dot { width: 10px; height: 10px; border-radius: 3px; background: var(--bar); flex: none; }
+  .cd .cdbar { margin: 0.8rem 0 0.55rem; }
+  .cd .cdmeta { font-size: 0.85rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .ledger { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+  .ledger th { text-align: left; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); font-weight: 700; padding: 0 0.9rem 0.6rem 0; }
+  .ledger th:last-child, .ledger td:last-child { text-align: right; padding-right: 0; }
+  .ledger td { padding: 0.65rem 0.9rem 0.65rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+  .ledger .amt { font-family: var(--font-display); font-variation-settings: "wght" 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .table-scroll { overflow-x: auto; }
+
+  .flag { background: var(--accent-soft); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 12px; padding: 1.1rem 1.3rem; margin-bottom: 2rem; }
+  .flag strong { display: block; font-family: var(--font-display); font-variation-settings: "wght" 700; margin-bottom: 0.25rem; }
+  .flag p { font-size: 0.93rem; color: var(--muted); }
+
+  /* Request type chooser */
+  .types { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 1rem; list-style: none; padding: 0; margin: 0 0 1.6rem; }
+  .type { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem 1.5rem 1.6rem; min-width: 0; display: flex; flex-direction: column; }
+  .type .tnum { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+  .type h3 { font-size: 1.25rem; font-variation-settings: "wght" 700; margin: 0.5rem 0 0.5rem; line-height: 1.2; }
+  .type p { font-size: 0.94rem; color: var(--muted); }
+  .type .tmeta { list-style: none; padding: 0; margin: 1.1rem 0 1.4rem; display: grid; gap: 0.45rem; }
+  .type .tmeta li { font-size: 0.88rem; display: flex; gap: 0.6rem; align-items: baseline; }
+  .type .tmeta .bullet { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); flex: none; }
+  .type .btn { margin-top: auto; align-self: flex-start; }
+
+  /* CTA + footer */
+  .cta { background: var(--deep); color: var(--deep-fg); }
+  .cta .wrap { padding-block: 3.2rem; }
+  .cta .eyebrow { color: var(--accent-bright); }
+  .cta h2 { margin-top: 0.45rem; }
+  .cta .sub { color: var(--deep-dim); }
+  .contacts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.8rem; margin: 1.8rem 0 0; list-style: none; padding: 0; }
+  .contact { border: 1px solid var(--deep-line); border-radius: 12px; padding: 1.15rem 1.25rem; min-width: 0; }
+  .contact dt { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--deep-faint); font-weight: 700; }
+  .contact dd { margin: 0.35rem 0 0; font-family: var(--font-display); font-variation-settings: "wght" 600; font-size: 1.08rem; overflow-wrap: anywhere; }
+  .contact dd a { text-decoration: none; border-bottom: 1px solid var(--accent-bright); padding-bottom: 1px; }
+
+  footer { background: var(--surface); border-top: 1px solid var(--line); }
+  footer .wrap { padding-block: 1.8rem calc(env(safe-area-inset-bottom, 0px) + 1.8rem); font-size: 0.85rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; }
+
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+  /* With JS on, only the selected panel shows. With JS off, every panel
+     stays visible so nothing is unreachable. */
+  .js .panel[hidden] { display: none; }
+  .panel-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .js .tabbar { display: block; }
+  .no-js-divider { border-top: 1px solid var(--line); }
+  .js .no-js-divider { border-top: 0; }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="wrap">
+    <nav class="crumb" aria-label="Breadcrumb">
+      <a href="https://www.marengo165.org/">Marengo Union Elementary CSD #165</a> &rsaquo; <span aria-current="page">CEPTA</span>
+    </nav>
+    <div class="eyebrow" id="org-eyebrow">Parent &amp; Teacher Organization</div>
+    <h1 id="org-name">CEPTA</h1>
+    <p class="lede" id="org-tagline">We raise money and organize volunteers for every school in District&nbsp;165 &mdash; funding the playgrounds, assemblies, field trips and classroom supplies the district budget doesn't cover.</p>
+    <ul class="schools" id="schools">
+      <li style="--sc: var(--locust)"><div class="sname">Locust</div><div class="sgrade">Elementary</div></li>
+      <li style="--sc: var(--grant)"><div class="sname">Grant</div><div class="sgrade">Intermediate</div></li>
+      <li style="--sc: var(--mcms)"><div class="sname">MCMS</div><div class="sgrade">Middle School</div></li>
+    </ul>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Sections">
+  <div class="wrap" role="tablist">
+    <a class="tab" href="#information" role="tab" id="tab-information" aria-controls="information" aria-selected="true">About CEPTA</a>
+    <a class="tab" href="#request" role="tab" id="tab-request" aria-controls="request" aria-selected="false">Request Support</a>
+    <a class="tab" href="#budget" role="tab" id="tab-budget" aria-controls="budget" aria-selected="false">Budget</a>
+    <a class="tab" href="#news" role="tab" id="tab-news" aria-controls="news" aria-selected="false">News &amp; Events</a>
+  </div>
+</nav>
+
+<main id="main">
+
+<!-- ======================= ABOUT ======================= -->
+<div class="panel" id="information" role="tabpanel" aria-labelledby="tab-information" tabindex="-1">
+  <h2 class="panel-heading">About CEPTA</h2>
+
+  <div class="facts">
+    <dl class="wrap" id="facts">
+      <div class="f"><dt>When</dt><dd>4:30 p.m., fourth Tuesdays</dd></div>
+      <div class="f"><dt>Where</dt><dd>MCMS Library</dd></div>
+      <div class="f"><dt>Who</dt><dd>Any District 165 family</dd></div>
+      <div class="f"><dt>Cost</dt><dd>No membership fee</dd></div>
+    </dl>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <div class="shead">
+        <div class="eyebrow">Leadership</div>
+        <h2>Your officers</h2>
+        <p class="sub">Elected parent volunteers. Any of them can tell you where help is needed most.</p>
+      </div>
+      <div id="officers-lead">
+        <div class="lead-officer">
+          <div class="mono" aria-hidden="true">TV</div>
+          <div class="otext"><div class="role">President</div><div class="name">Tanya Varney</div></div>
+        </div>
+      </div>
+      <ul class="officers" id="officers">
+        <li class="officer"><div class="mono" aria-hidden="true">AM</div><div class="otext"><div class="role">Vice President</div><div class="name">AnnMarie Miller</div></div></li>
+        <li class="officer"><div class="mono" aria-hidden="true">SS</div><div class="otext"><div class="role">Vice President</div><div class="name">Stephanie Swanson</div></div></li>
+        <li class="officer"><div class="mono" aria-hidden="true">AH</div><div class="otext"><div class="role">Secretary</div><div class="name">Alex Hickey</div></div></li>
+        <li class="officer"><div class="mono" aria-hidden="true">AW</div><div class="otext"><div class="role">Treasurer</div><div class="name">Amy While</div></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="shead">
+        <div class="eyebrow">Meetings</div>
+        <h2>Come to one, commit to nothing</h2>
+        <p class="sub" id="meeting-intro">CEPTA meets in the MCMS library on the same Tuesdays as the Board of Education. Meetings run about an hour. Enter through the main doors and sign in at the office.</p>
+      </div>
+      <div class="meet-grid">
+        <div>
+          <div class="group-label">Upcoming meetings</div>
+          <ul class="sched" id="meetings">
+            <li data-date="2027-01-26"><span class="d">Tuesday, January 26</span><span class="t">4:30 p.m.</span></li>
+            <li data-date="2027-02-23"><span class="d">Tuesday, February 23</span><span class="t">4:30 p.m.</span></li>
+            <li data-date="2027-03-23"><span class="d">Tuesday, March 23</span><span class="t">4:30 p.m.</span></li>
+            <li data-date="2027-04-27"><span class="d">Tuesday, April 27</span><span class="t">4:30 p.m.</span></li>
+            <li data-date="2027-05-25"><span class="d">Tuesday, May 25</span><span class="t">4:30 p.m.</span></li>
+          </ul>
+        </div>
+        <div class="where" id="new-here">
+          <h3>New here?</h3>
+          <p>You don't need to join anything or bring anything. Sit in, listen, and see what's being planned for your child's building.</p>
+          <p>There's no membership fee and no obligation to volunteer afterward. Most people start by helping at one event.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="shead">
+        <div class="eyebrow">Where the money goes</div>
+        <h2>What CEPTA pays for</h2>
+        <p class="sub">Funds raised during the year go straight back into the three buildings.</p>
+      </div>
+      <ul class="funds" id="funding">
+        <li><span class="bullet" aria-hidden="true"></span>Playground equipment at Locust and Grant</li>
+        <li><span class="bullet" aria-hidden="true"></span>Family fun nights</li>
+        <li><span class="bullet" aria-hidden="true"></span>Activity days</li>
+        <li><span class="bullet" aria-hidden="true"></span>Student agendas</li>
+        <li><span class="bullet" aria-hidden="true"></span>Take-home folders</li>
+        <li><span class="bullet" aria-hidden="true"></span>School assemblies</li>
+        <li><span class="bullet" aria-hidden="true"></span>Field trips</li>
+        <li><span class="bullet" aria-hidden="true"></span>Classroom supplies</li>
+        <li><span class="bullet" aria-hidden="true"></span>Staff appreciation</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="shead">
+        <div class="eyebrow">Fundraisers</div>
+        <h2>How we raise it</h2>
+        <p class="sub">Some campaigns run across the whole district. Others belong to a single building &mdash; the color matches the school it supports.</p>
+      </div>
+      <div id="fundraisers">
+        <div class="group-label">District-wide</div>
+        <ul class="fundraisers">
+          <li class="fundraiser" style="--fc: var(--muted)"><div class="fname">Cherrydale</div><div class="fwho">Fall catalog sale</div></li>
+          <li class="fundraiser" style="--fc: var(--muted)"><div class="fname">Butter Braids</div><div class="fwho">Frozen pastry sale</div></li>
+          <li class="fundraiser" style="--fc: var(--muted)"><div class="fname">McScare Night</div><div class="fwho">McDonald's fundraiser</div></li>
+          <li class="fundraiser" style="--fc: var(--muted)"><div class="fname">Art to Remember</div><div class="fwho">Student artwork keepsakes</div></li>
+        </ul>
+        <div class="group-label">By building</div>
+        <ul class="fundraisers">
+          <li class="fundraiser" style="--fc: var(--locust)"><div class="fname">Boosterthon</div><div class="fwho">Pledge-based fun run</div><div class="ftag">Locust</div></li>
+          <li class="fundraiser" style="--fc: var(--grant)"><div class="fname">Bowl-a-thon</div><div class="fwho">Sponsored bowling event</div><div class="ftag">Grant</div></li>
+          <li class="fundraiser" style="--fc: var(--mcms)"><div class="fname">Color Run</div><div class="fwho">Sponsored color run</div><div class="ftag">MCMS</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="wrap">
+      <div class="eyebrow">Get involved</div>
+      <h2>We need volunteers more than anything else</h2>
+      <p class="sub">A single event, a single shift, or the whole year &mdash; all of it helps. Email us and tell us how much time you have.</p>
+      <dl class="contacts" id="contacts">
+        <div class="contact"><dt>Email</dt><dd><a href="mailto:cepta165@gmail.com">cepta165@gmail.com</a></dd></div>
+        <div class="contact"><dt>Facebook</dt><dd><a href="https://www.facebook.com/CePTA165">CePTA165</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= REQUEST SUPPORT ======================= -->
+<div class="panel no-js-divider" id="request" role="tabpanel" aria-labelledby="tab-request" tabindex="-1" hidden>
+  <section>
+    <div class="wrap">
+      <div class="shead">
+        <div class="eyebrow">For District 165 staff</div>
+        <h2>Ask CEPTA to fund something</h2>
+        <p class="sub">There are two ways staff get money from CEPTA. Pick the one that fits &mdash; if you have a homeroom and haven't claimed your classroom dollars yet, start there.</p>
+      </div>
+
+      <ul class="types">
+        <li class="type">
+          <div class="tnum">Form 1</div>
+          <h3>Classroom Dollars</h3>
+          <p>Your $6 per homeroom student. Buy what your classroom needs, keep the receipts, and claim it back.</p>
+          <ul class="tmeta">
+            <li><span class="bullet" aria-hidden="true"></span>One claim per teacher per school year</li>
+            <li><span class="bullet" aria-hidden="true"></span>Receipts must cover only the items claimed</li>
+            <li><span class="bullet" aria-hidden="true"></span>No homeroom? Use Form 2 instead</li>
+          </ul>
+          <a class="btn" id="link-classroom" href="#request" aria-disabled="true">Claim classroom dollars</a>
+        </li>
+        <li class="type">
+          <div class="tnum">Form 2</div>
+          <h3>Staff Financial Request</h3>
+          <p>Anything beyond classroom dollars &mdash; supplies, games, software, books, equipment, materials for an activity.</p>
+          <ul class="tmeta">
+            <li><span class="bullet" aria-hidden="true"></span>Your principal approves it first</li>
+            <li><span class="bullet" aria-hidden="true"></span>Use your classroom dollars before requesting more</li>
+            <li><span class="bullet" aria-hidden="true"></span>Reviewed at the next CEPTA meeting</li>
+          </ul>
+          <a class="btn" id="link-funding" href="#request" aria-disabled="true">Submit a funding request</a>
+        </li>
+      </ul>
+
+      <div class="callout">
+        <h3>Sign in with your district account first</h3>
+        <p>Both forms are limited to <strong>@marengo165.org</strong> addresses, so CEPTA knows every request came from staff. Signing in confirms who you are and timestamps the request &mdash; you'll still fill in your name, building and grade or department, the same details the paper forms ask for.</p>
+      </div>
+
+      <p class="sub"><strong>Don't buy first.</strong> Purchases made before CEPTA approves them are not guaranteed to be reimbursed. Get the approval, then spend.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="shead">
+        <div class="eyebrow">What happens next</div>
+        <h2>After you submit</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <h3>You get a copy</h3>
+          <p>A confirmation reaches your inbox with a ticket number, so you have a record of exactly what you asked for and when.</p>
+        </li>
+        <li>
+          <h3>CEPTA reviews it</h3>
+          <p>Classroom dollar claims are processed as they arrive. Funding requests go to the next monthly meeting for approval.</p>
+        </li>
+        <li>
+          <h3>Someone replies</h3>
+          <p>An officer gets back to you by email. If a request can't be funded in full, they'll usually say what is possible.</p>
+        </li>
+      </ol>
+      <p class="sub" style="margin-top: 1.6rem;">Timing matters more than size. A request that arrives a week before you need it is hard to approve; one that arrives before the next meeting usually isn't.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= BUDGET ======================= -->
+<div class="panel no-js-divider" id="budget" role="tabpanel" aria-labelledby="tab-budget" tabindex="-1" hidden>
+  <section>
+    <div class="wrap">
+      <div class="shead">
+        <div class="eyebrow">Transparency</div>
+        <h2>Where the money goes</h2>
+        <p class="sub" id="budget-intro">Every dollar CEPTA raises comes from this community, so here is what came in and what went out. Figures are maintained by the Treasurer and reviewed at monthly meetings.</p>
+      </div>
+
+      <div class="flag" id="budget-flag">
+        <strong>Example figures</strong>
+        <p>These numbers are placeholders so the layout can be reviewed. They are replaced the moment the Treasurer enters real figures in the budget sheet, and this notice disappears on its own.</p>
+      </div>
+
+      <dl class="tiles" id="budget-tiles">
+        <div class="tile lead"><dt>Raised this year</dt><dd>$12,480</dd><div class="tnote">Across 7 fundraisers</div></div>
+        <div class="tile"><dt>Spent this year</dt><dd>$9,145</dd><div class="tnote">Funding 23 approved requests</div></div>
+        <div class="tile"><dt>Available</dt><dd>$3,335</dd><div class="tnote">Including carryover</div></div>
+      </dl>
+
+      <div class="split">
+        <div>
+          <div class="group-label">Where it came from</div>
+          <ul class="bars" id="budget-income">
+            <li class="bar-row"><div class="bar-label">Boosterthon</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">$4,120</div></li>
+            <li class="bar-row"><div class="bar-label">Color Run</div><div class="bar-track"><div class="bar-fill" style="width:66%"></div></div><div class="bar-value">$2,730</div></li>
+            <li class="bar-row"><div class="bar-label">Cherrydale</div><div class="bar-track"><div class="bar-fill" style="width:51%"></div></div><div class="bar-value">$2,090</div></li>
+            <li class="bar-row"><div class="bar-label">Butter Braids</div><div class="bar-track"><div class="bar-fill" style="width:36%"></div></div><div class="bar-value">$1,480</div></li>
+            <li class="bar-row"><div class="bar-label">Bowl-a-thon</div><div class="bar-track"><div class="bar-fill" style="width:27%"></div></div><div class="bar-value">$1,110</div></li>
+            <li class="bar-row"><div class="bar-label">Art to Remember</div><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><div class="bar-value">$595</div></li>
+            <li class="bar-row"><div class="bar-label">McScare Night</div><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div><div class="bar-value">$355</div></li>
+          </ul>
+          <p class="chart-foot">Gross receipts before fundraiser costs.</p>
+        </div>
+
+        <div>
+          <div class="group-label">Where it went</div>
+          <ul class="bars" id="budget-spending">
+            <li class="bar-row"><div class="bar-label">Playground</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">$3,400</div></li>
+            <li class="bar-row"><div class="bar-label">Classroom dollars</div><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div><div class="bar-value">$2,106</div></li>
+            <li class="bar-row"><div class="bar-label">Assemblies</div><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><div class="bar-value">$1,350</div></li>
+            <li class="bar-row"><div class="bar-label">Family events</div><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div><div class="bar-value">$985</div></li>
+            <li class="bar-row"><div class="bar-label">Field trips</div><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div><div class="bar-value">$740</div></li>
+            <li class="bar-row"><div class="bar-label">Staff appreciation</div><div class="bar-track"><div class="bar-fill" style="width:16%"></div></div><div class="bar-value">$564</div></li>
+          </ul>
+          <p class="chart-foot">Approved requests and committee spending to date.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="shead">
+        <div class="eyebrow">Classroom dollars</div>
+        <h2>$6 per homeroom student</h2>
+        <p class="sub">Every homeroom teacher can claim $6 per student, once per school year. This is how much of each building's allocation has been claimed so far.</p>
+      </div>
+      <ul class="cd-grid" id="classroom-dollars">
+        <li class="cd" style="--bar: var(--locust)">
+          <div class="cdname"><span class="dot" aria-hidden="true"></span>Locust</div>
+          <div class="bar-track cdbar"><div class="bar-fill" style="width:72%"></div></div>
+          <div class="cdmeta">$1,044 claimed of $1,452 &middot; 242 students</div>
+        </li>
+        <li class="cd" style="--bar: var(--grant)">
+          <div class="cdname"><span class="dot" aria-hidden="true"></span>Grant</div>
+          <div class="bar-track cdbar"><div class="bar-fill" style="width:55%"></div></div>
+          <div class="cdmeta">$630 claimed of $1,146 &middot; 191 students</div>
+        </li>
+        <li class="cd" style="--bar: var(--mcms)">
+          <div class="cdname"><span class="dot" aria-hidden="true"></span>MCMS</div>
+          <div class="bar-track cdbar"><div class="bar-fill" style="width:31%"></div></div>
+          <div class="cdmeta">$432 claimed of $1,392 &middot; 232 students</div>
+        </li>
+      </ul>
+      <p class="chart-foot">Unclaimed allocation does not roll over. If you have a homeroom and haven't claimed yours, the form is on the Request Support tab.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="shead">
+        <div class="eyebrow">Recently funded</div>
+        <h2>What CEPTA has approved</h2>
+        <p class="sub">Approved staff requests, newest first. Amounts are what CEPTA paid.</p>
+      </div>
+      <div class="table-scroll">
+        <table class="ledger" id="funded">
+          <thead>
+            <tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Building</th><th scope="col">Amount</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Nov 2026</td><td>Leveled reader sets for second grade</td><td>Locust</td><td class="amt">$480</td></tr>
+            <tr><td>Nov 2026</td><td>Gaga ball pit</td><td>Grant</td><td class="amt">$1,250</td></tr>
+            <tr><td>Oct 2026</td><td>Author visit and assembly</td><td>District-wide</td><td class="amt">$900</td></tr>
+            <tr><td>Oct 2026</td><td>Robotics club parts</td><td>MCMS</td><td class="amt">$615</td></tr>
+            <tr><td>Sep 2026</td><td>Indoor recess games</td><td>Locust</td><td class="amt">$240</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-foot" id="budget-asof">Figures as of December 11, 2026. Questions about the budget are welcome at any meeting, or by email.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= NEWS & EVENTS ======================= -->
+<div class="panel no-js-divider" id="news" role="tabpanel" aria-labelledby="tab-news" tabindex="-1" hidden>
+  <section>
+    <div class="wrap">
+      <div class="shead">
+        <div class="eyebrow">Calendar</div>
+        <h2>Upcoming events</h2>
+        <p class="sub">Fundraisers, family nights and activity days across the three buildings.</p>
+      </div>
+      <ul class="events" id="events">
+        <li><div class="empty-state">Nothing on the calendar right now. Check the <a href="https://www.marengo165.org/apps/events/">district calendar</a> for school-wide dates.</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="shead">
+        <div class="eyebrow">Updates</div>
+        <h2>What's new</h2>
+        <p class="sub">Notes from CEPTA &mdash; results from a fundraiser, something new that got funded, a call for help.</p>
+      </div>
+      <ul class="updates" id="updates">
+        <li><div class="empty-state">No updates posted yet.</div></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Marengo Union Elementary CSD #165 &middot; <a href="https://www.marengo165.org/">marengo165.org</a></span>
+    <span id="updated"></span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ------------------------------------------------------------------
+     Two Apps Script deployments. See README.
+       ENDPOINT     public, read-only JSON feed  (Who has access: Anyone)
+       REQUEST_URL  staff request form (Who has access: Anyone within
+                    Marengo Union Elementary CSD #165)
+     Leave either empty and the page degrades gracefully.
+     ------------------------------------------------------------------ */
+  var ENDPOINT = "";
+  var REQUEST_URL = "";
+
+  var PANELS = ["information", "request", "budget", "news"];
+  var SCHOOL_KEYS = { locust: "locust", grant: "grant", mcms: "mcms" };
+
+  document.documentElement.className += " js";
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  function initials(name) {
+    var parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return "?";
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  /* esc() stops attribute breakout but not a dangerous scheme: a sheet value of
+     "javascript:..." in an href still executes on click. Anything that is not
+     plainly http(s) is dropped rather than rendered. */
+  function safeUrl(value) {
+    var v = String(value == null ? "" : value).trim();
+    if (!/^https?:\/\//i.test(v)) return "";
+    return v;
+  }
+
+  function schoolVar(name) {
+    var key = String(name || "").trim().toLowerCase();
+    return SCHOOL_KEYS[key] ? "var(--" + SCHOOL_KEYS[key] + ")" : "var(--muted)";
+  }
+
+  /* Parse YYYY-MM-DD as local, not UTC, so nothing expires a day early. */
+  function parseDate(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(value || "").trim());
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return isNaN(d.getTime()) ? null : d;
+  }
+
+  function fmt(d, opts) {
+    try { return d.toLocaleDateString("en-US", opts); }
+    catch (e) { return d.toDateString(); }
+  }
+
+  function setText(id, value) {
+    if (value == null || value === "") return;
+    var el = document.getElementById(id);
+    if (el) el.textContent = value;
+  }
+
+  function setHTML(id, html) {
+    var el = document.getElementById(id);
+    if (el) el.innerHTML = html;
+  }
+
+  /* ---------------- tabs ---------------- */
+
+  function showPanel(name, focus) {
+    if (PANELS.indexOf(name) === -1) name = PANELS[0];
+    PANELS.forEach(function (id) {
+      var panel = document.getElementById(id);
+      var tab = document.getElementById("tab-" + id);
+      var on = id === name;
+      if (panel) panel.hidden = !on;
+      if (tab) tab.setAttribute("aria-selected", on ? "true" : "false");
+    });
+    if (focus) {
+      var target = document.getElementById(name);
+      if (target) target.focus({ preventScroll: true });
+    }
+  }
+
+  function currentHash() {
+    return String(location.hash || "").replace(/^#/, "");
+  }
+
+  function initTabs() {
+    showPanel(currentHash(), false);
+    window.addEventListener("hashchange", function () {
+      showPanel(currentHash(), true);
+      window.scrollTo({ top: 0, behavior: "auto" });
+    });
+
+    var tabs = PANELS.map(function (id) { return document.getElementById("tab-" + id); }).filter(Boolean);
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("keydown", function (e) {
+        var next = null;
+        if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+        else if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+        else if (e.key === "Home") next = tabs[0];
+        else if (e.key === "End") next = tabs[tabs.length - 1];
+        if (next) { e.preventDefault(); next.focus(); next.click(); }
+      });
+    });
+  }
+
+  function initRequestLinks() {
+    [["link-classroom", "classroom", "Claim classroom dollars"],
+     ["link-funding", "funding", "Submit a funding request"]].forEach(function (cfg) {
+      var link = document.getElementById(cfg[0]);
+      if (!link) return;
+      var base = safeUrl(REQUEST_URL);
+      if (base) {
+        link.href = base + (base.indexOf("?") === -1 ? "?" : "&") + "type=" + cfg[1];
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.removeAttribute("aria-disabled");
+        link.textContent = cfg[2];
+      } else {
+        link.setAttribute("aria-disabled", "true");
+        link.textContent = "Form not configured yet";
+      }
+    });
+  }
+
+/* ---------------- budget ---------------- */
+
+  function money(n, cents) {
+    var v = Number(n) || 0;
+    try {
+      return v.toLocaleString("en-US", {
+        style: "currency", currency: "USD",
+        minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: cents ? 2 : 0
+      });
+    } catch (e) { return "$" + v.toFixed(cents ? 2 : 0); }
+  }
+
+  function sum(rows, key) {
+    return (rows || []).reduce(function (t, r) { return t + (Number(r[key]) || 0); }, 0);
+  }
+
+  /* Bars are scaled to the largest value, so the longest bar is always full
+     width and every other bar is read against it. */
+  function barList(rows, nameKey, amountKey) {
+    var max = rows.reduce(function (m, r) { return Math.max(m, Number(r[amountKey]) || 0); }, 0);
+    if (!max) return '<li class="bar-row"><div class="bar-label">Nothing recorded yet</div><div></div><div></div></li>';
+    var total = rows.reduce(function (t, r) { return t + (Number(r[amountKey]) || 0); }, 0);
+
+    return rows.map(function (r) {
+      var v = Number(r[amountKey]) || 0;
+      var pct = Math.max(1, Math.round((v / max) * 100));
+      var share = total ? Math.round((v / total) * 100) : 0;
+      return '<li class="bar-row">' +
+        '<div class="bar-label">' + esc(r[nameKey]) + '</div>' +
+        '<div class="bar-track" title="' + esc(r[nameKey]) + ': ' + esc(money(v)) + ' \u2014 ' + share + '% of total">' +
+          '<div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+        '<div class="bar-value">' + esc(money(v)) + '</div></li>';
+    }).join("");
+  }
+
+  function renderBudget(b) {
+    if (!b || typeof b !== "object") return;
+
+    var flag = document.getElementById("budget-flag");
+    if (flag) flag.hidden = String(b.status || "").toLowerCase() !== "example";
+
+    if (b.intro) setText("budget-intro", b.intro);
+
+    var income = (b.income || []).slice().sort(function (a, c) { return (Number(c.amount) || 0) - (Number(a.amount) || 0); });
+    var spending = (b.spending || []).slice().sort(function (a, c) { return (Number(c.amount) || 0) - (Number(a.amount) || 0); });
+
+    var raised = sum(income, "amount");
+    var spent = sum(spending, "amount");
+    var carryover = Number(b.carryover) || 0;
+
+    if (income.length || spending.length) {
+      setHTML("budget-tiles",
+        '<div class="tile lead"><dt>Raised this year</dt><dd>' + esc(money(raised)) + '</dd>' +
+          '<div class="tnote">Across ' + income.length + ' source' + (income.length === 1 ? '' : 's') + '</div></div>' +
+        '<div class="tile"><dt>Spent this year</dt><dd>' + esc(money(spent)) + '</dd>' +
+          '<div class="tnote">' + spending.length + ' spending ' + (spending.length === 1 ? 'line' : 'lines') + '</div></div>' +
+        '<div class="tile"><dt>Available</dt><dd>' + esc(money(raised + carryover - spent)) + '</dd>' +
+          '<div class="tnote">' + (carryover ? 'Including ' + esc(money(carryover)) + ' carryover' : 'No carryover recorded') + '</div></div>');
+    }
+
+    if (income.length) setHTML("budget-income", barList(income, "source", "amount"));
+    if (spending.length) setHTML("budget-spending", barList(spending, "category", "amount"));
+
+    if (Array.isArray(b.classroomDollars) && b.classroomDollars.length) {
+      setHTML("classroom-dollars", b.classroomDollars.map(function (c) {
+        var students = Number(c.students) || 0;
+        var rate = Number(c.rate) || 6;
+        var allocated = students * rate;
+        var claimed = Number(c.claimed) || 0;
+        var pct = allocated ? Math.min(100, Math.round((claimed / allocated) * 100)) : 0;
+        return '<li class="cd" style="--bar: ' + schoolVar(c.school) + '">' +
+          '<div class="cdname"><span class="dot" aria-hidden="true"></span>' + esc(c.school) + '</div>' +
+          '<div class="bar-track cdbar"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
+          '<div class="cdmeta">' + esc(money(claimed)) + ' claimed of ' + esc(money(allocated)) +
+            ' &middot; ' + students + ' students</div></li>';
+      }).join(""));
+    }
+
+    if (Array.isArray(b.funded) && b.funded.length) {
+      var body = b.funded
+        .map(function (f) { var c = {}; for (var k in f) c[k] = f[k]; c._d = parseDate(f.date); return c; })
+        .sort(function (a, c) { return (c._d || 0) - (a._d || 0); })
+        .map(function (f) {
+          return '<tr><td>' + esc(f._d ? fmt(f._d, { month: "short", year: "numeric" }) : (f.date || "")) + '</td>' +
+            '<td>' + esc(f.what) + '</td><td>' + esc(f.school) + '</td>' +
+            '<td class="amt">' + esc(money(f.amount)) + '</td></tr>';
+        }).join("");
+      var tbody = document.querySelector("#funded tbody");
+      if (tbody) tbody.innerHTML = body;
+    }
+
+    if (b.asOf) {
+      var d = parseDate(b.asOf);
+      setText("budget-asof", "Figures as of " + (d ? fmt(d, { month: "long", day: "numeric", year: "numeric" }) : b.asOf) +
+        ". Questions about the budget are welcome at any meeting, or by email.");
+    }
+  }
+
+  /* ---------------- rendering ---------------- */
+
+  function renderSchools(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    setHTML("schools", list.map(function (s) {
+      return '<li style="--sc: ' + schoolVar(s.key || s.name) + '">' +
+        '<div class="sname">' + esc(s.name) + '</div>' +
+        '<div class="sgrade">' + esc(s.level) + '</div></li>';
+    }).join(""));
+  }
+
+  function renderFacts(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    setHTML("facts", list.map(function (f) {
+      return '<div class="f"><dt>' + esc(f.label) + '</dt><dd>' + esc(f.value) + '</dd></div>';
+    }).join(""));
+  }
+
+  function renderOfficers(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    var lead = list.filter(function (o) { return o.lead; });
+    var rest = list.filter(function (o) { return !o.lead; });
+    if (!lead.length && rest.length) lead = [rest.shift()];
+
+    setHTML("officers-lead", lead.map(function (o) {
+      return '<div class="lead-officer"><div class="mono" aria-hidden="true">' + esc(initials(o.name)) + '</div>' +
+        '<div class="otext"><div class="role">' + esc(o.role) + '</div><div class="name">' + esc(o.name) + '</div></div></div>';
+    }).join(""));
+
+    setHTML("officers", rest.map(function (o) {
+      return '<li class="officer"><div class="mono" aria-hidden="true">' + esc(initials(o.name)) + '</div>' +
+        '<div class="otext"><div class="role">' + esc(o.role) + '</div><div class="name">' + esc(o.name) + '</div></div></li>';
+    }).join(""));
+  }
+
+  function upcoming(list, dateKey) {
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    return (list || [])
+      .map(function (x) { var c = {}; for (var k in x) c[k] = x[k]; c._d = parseDate(x[dateKey]); return c; })
+      .filter(function (x) { return x._d && x._d >= today; })
+      .sort(function (a, b) { return a._d - b._d; });
+  }
+
+  function renderMeetings(list) {
+    if (!Array.isArray(list)) return;
+    var rows = upcoming(list, "date");
+    if (!rows.length) {
+      setHTML("meetings", '<li class="empty">The next schedule is being set. Email us and we’ll let you know the dates.</li>');
+      return;
+    }
+    setHTML("meetings", rows.map(function (m) {
+      return '<li><span class="d">' + esc(fmt(m._d, { weekday: "long", month: "long", day: "numeric" })) + '</span>' +
+        '<span class="t">' + esc(m.note || m.time || "") + '</span></li>';
+    }).join(""));
+  }
+
+  function renderEvents(list) {
+    if (!Array.isArray(list)) return;
+    var rows = upcoming(list, "date");
+    if (!rows.length) return;
+    setHTML("events", rows.map(function (ev) {
+      var meta = [ev.time, ev.location, ev.school].filter(Boolean).join(" &middot; ");
+      return '<li class="event">' +
+        '<div class="datechip" aria-hidden="true">' +
+          '<div class="mo">' + esc(fmt(ev._d, { month: "short" })) + '</div>' +
+          '<div class="dy">' + esc(fmt(ev._d, { day: "numeric" })) + '</div>' +
+        '</div>' +
+        '<div class="etext">' +
+          '<div class="etitle">' + esc(ev.title) + '</div>' +
+          '<div class="emeta">' + esc(fmt(ev._d, { weekday: "long", month: "long", day: "numeric" })) +
+            (meta ? ' &middot; ' + meta : '') + '</div>' +
+          (ev.description ? '<div class="edesc">' + esc(ev.description) + '</div>' : '') +
+        '</div></li>';
+    }).join(""));
+  }
+
+  function renderUpdates(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    var rows = list
+      .map(function (u) { var c = {}; for (var k in u) c[k] = u[k]; c._d = parseDate(u.date); return c; })
+      .sort(function (a, b) { return (b._d || 0) - (a._d || 0); });
+
+    setHTML("updates", rows.map(function (u) {
+      return '<li class="update">' +
+        (u._d ? '<div class="udate">' + esc(fmt(u._d, { month: "long", day: "numeric", year: "numeric" })) + '</div>' : '') +
+        '<div class="utitle">' + esc(u.title) + '</div>' +
+        (u.body ? '<div class="ubody">' + esc(u.body) + '</div>' : '') +
+        '</li>';
+    }).join(""));
+  }
+
+  function renderFunding(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    setHTML("funding", list.map(function (item) {
+      return '<li><span class="bullet" aria-hidden="true"></span>' + esc(item) + '</li>';
+    }).join(""));
+  }
+
+  function renderFundraisers(list) {
+    if (!Array.isArray(list) || !list.length) return;
+    var wide = list.filter(function (f) { return !String(f.school || "").trim(); });
+    var byBuilding = list.filter(function (f) { return String(f.school || "").trim(); });
+
+    function cards(items, tag) {
+      return '<ul class="fundraisers">' + items.map(function (f) {
+        return '<li class="fundraiser" style="--fc: ' + (tag ? schoolVar(f.school) : "var(--muted)") + '">' +
+          '<div class="fname">' + esc(f.name) + '</div>' +
+          '<div class="fwho">' + esc(f.detail) + '</div>' +
+          (tag ? '<div class="ftag">' + esc(f.school) + '</div>' : '') + '</li>';
+      }).join("") + '</ul>';
+    }
+
+    var html = "";
+    if (wide.length) html += '<div class="group-label">District-wide</div>' + cards(wide, false);
+    if (byBuilding.length) html += '<div class="group-label">By building</div>' + cards(byBuilding, true);
+    setHTML("fundraisers", html);
+  }
+
+  function renderContacts(org) {
+    if (!org) return;
+    var out = "";
+    if (org.email && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(org.email)) {
+      out += '<div class="contact"><dt>Email</dt><dd><a href="mailto:' + esc(org.email) + '">' +
+        esc(org.email) + '</a></dd></div>';
+    }
+    var fb = safeUrl(org.facebookUrl);
+    if (fb && org.facebookHandle) {
+      out += '<div class="contact"><dt>Facebook</dt><dd><a href="' + esc(fb) +
+        '" rel="noopener noreferrer" target="_blank">' + esc(org.facebookHandle) + '</a></dd></div>';
+    }
+    if (out) setHTML("contacts", out);
+  }
+
+  function render(data) {
+    if (!data || typeof data !== "object") return;
+    if (data.org) {
+      setText("org-eyebrow", data.org.eyebrow);
+      setText("org-name", data.org.name);
+      setText("org-tagline", data.org.tagline);
+      renderContacts(data.org);
+    }
+    renderSchools(data.schools);
+    renderFacts(data.facts);
+    renderOfficers(data.officers);
+    setText("meeting-intro", data.meetingIntro);
+    renderMeetings(data.meetings);
+    renderEvents(data.events);
+    renderUpdates(data.updates);
+    renderFunding(data.funding);
+    renderFundraisers(data.fundraisers);
+    renderBudget(data.budget);
+
+    var feedRequestUrl = safeUrl(data.requestUrl);
+    if (feedRequestUrl && !REQUEST_URL) {
+      REQUEST_URL = feedRequestUrl;
+      initRequestLinks();
+    }
+    if (data.updated) {
+      var d = parseDate(data.updated);
+      setText("updated", "Information updated " + (d ? fmt(d, { month: "long", day: "numeric", year: "numeric" }) : data.updated));
+    }
+  }
+
+  function pruneStaticMeetings() {
+    var list = document.getElementById("meetings");
+    if (!list) return;
+    var today = new Date();
+    today.setHours(0, 0, 0, 0);
+    Array.prototype.slice.call(list.children).forEach(function (li) {
+      var d = parseDate(li.getAttribute("data-date"));
+      if (d && d < today) li.remove();
+    });
+    if (!list.children.length) {
+      list.innerHTML = '<li class="empty">The next schedule is being set. Email us and we’ll let you know the dates.</li>';
+    }
+  }
+
+  function load() {
+    if (!ENDPOINT) return;
+    fetch(ENDPOINT, { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(render)
+      .catch(function (err) {
+        if (window.console) console.warn("CEPTA: live data unavailable, showing built-in content.", err);
+      });
+  }
+
+  initTabs();
+  initRequestLinks();
+  pruneStaticMeetings();
+  load();
+})();
+</script>
+</body>
+</html>
