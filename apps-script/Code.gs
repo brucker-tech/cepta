@@ -222,6 +222,125 @@ var SEED = {
 };
 
 /* ------------------------------------------------------------------ */
+/* Sheet layout: what volunteers see and how it is guarded             */
+/* ------------------------------------------------------------------ */
+
+var BUILDINGS = ['Locust', 'Grant', 'MCMS', 'District-wide'];
+var STATUSES  = ['New', 'Reviewing', 'Approved', 'Partially approved', 'Declined', 'Purchased', 'Paid'];
+
+/* Left-to-right tab order. Things volunteers touch most come first;
+   form submissions land at the far right, out of the way. */
+var TAB_ORDER = [
+  'Start Here', 'Settings', 'Officers', 'Meetings', 'Events', 'Updates',
+  'Quick Facts', 'What We Fund', 'Fundraisers', 'Schools', 'New Here Panel',
+  'Budget Income', 'Budget Spending', 'Classroom Dollar Allocation',
+  'Funded Requests', 'Requests', 'Classroom Dollar Claims'
+];
+
+/* col is 1-based.
+   list      -> dropdown, nothing else accepted
+   listOpen  -> dropdown, other values still allowed (a building list that
+                may grow, for instance)
+   date      -> date picker + YYYY-MM-DD display
+   checkbox  -> real tick box instead of typing "yes"
+   money     -> currency formatting                                        */
+var TAB_RULES = {
+  'Officers': {
+    widths: { 1: 150, 2: 200 },
+    rules: [{ col: 3, type: 'checkbox', help: 'Tick ONE officer to feature in the large card.' }]
+  },
+  'Meetings': {
+    widths: { 1: 120, 3: 260 },
+    rules: [{ col: 1, type: 'date', help: 'Meeting date. Past meetings disappear from the website on their own.' }]
+  },
+  'Events': {
+    widths: { 1: 120, 2: 220, 6: 320 },
+    rules: [
+      { col: 1, type: 'date', help: 'Event date. Past events disappear from the website on their own.' },
+      { col: 5, type: 'listOpen', values: BUILDINGS, help: 'Which building this is for.' }
+    ]
+  },
+  'Updates': {
+    widths: { 1: 120, 2: 240, 3: 420 },
+    rules: [{ col: 1, type: 'date', help: 'Date this update was posted.' }]
+  },
+  'Fundraisers': {
+    widths: { 1: 170, 2: 240 },
+    rules: [{ col: 3, type: 'listOpen', values: ['', 'Locust', 'Grant', 'MCMS'],
+              help: 'Leave blank for district-wide. Otherwise pick the building it supports.' }]
+  },
+  'Budget Income': {
+    widths: { 1: 180, 4: 300 },
+    rules: [{ col: 2, type: 'money' }, { col: 3, type: 'date' }]
+  },
+  'Budget Spending': {
+    widths: { 1: 180, 5: 300 },
+    rules: [
+      { col: 2, type: 'money' },
+      { col: 3, type: 'listOpen', values: BUILDINGS },
+      { col: 4, type: 'date' }
+    ]
+  },
+  'Classroom Dollar Allocation': {
+    widths: { 1: 140 },
+    rules: [{ col: 1, type: 'list', values: ['Locust', 'Grant', 'MCMS'] }, { col: 3, type: 'money' }]
+  },
+  'Funded Requests': {
+    widths: { 1: 120, 2: 340 },
+    rules: [{ col: 1, type: 'date' }, { col: 3, type: 'listOpen', values: BUILDINGS }, { col: 4, type: 'money' }]
+  },
+  'Requests': {
+    widths: { 1: 150, 9: 220, 16: 320 },
+    rules: [{ col: 3, type: 'list', values: STATUSES, help: 'Where this request stands. The website never reads this.' },
+            { col: 12, type: 'money' }, { col: 14, type: 'money' }]
+  },
+  'Classroom Dollar Claims': {
+    widths: { 1: 160, 4: 170 },
+    rules: [{ col: 3, type: 'list', values: STATUSES, help: 'Where this claim stands. The website never reads this.' },
+            { col: 9, type: 'money' }, { col: 10, type: 'money' }, { col: 11, type: 'money' },
+            { col: 15, type: 'date', help: 'Fill in when the reimbursement is paid.' }]
+  }
+};
+
+var START_HERE = [
+  ['CEPTA Website Content'],
+  [''],
+  ['Everything on the CEPTA website comes from this spreadsheet. Type here, and the'],
+  ['website updates itself within five minutes.'],
+  [''],
+  ['TWO RULES'],
+  ['1. Do not rename a tab or change a heading in row 1. The website finds things by those names.'],
+  ['2. Dates go in the date columns using the little calendar picker. Do not type them as text.'],
+  [''],
+  ['TO PUBLISH RIGHT AWAY'],
+  ['Menu bar: CEPTA Website > Publish changes now. Otherwise changes appear within five minutes.'],
+  [''],
+  ['WHAT EACH TAB DOES'],
+  ['Settings', 'Headline, intro paragraph, contact addresses, form link'],
+  ['Officers', 'Names and roles. Tick Featured for the one shown in the big card.'],
+  ['Meetings', 'Meeting dates. Past ones vanish from the site automatically.'],
+  ['Events', 'The News & Events calendar. Past ones vanish automatically too.'],
+  ['Updates', 'Short posts under "What\'s new".'],
+  ['Quick Facts', 'The four boxes under the headline.'],
+  ['What We Fund', 'The list of things CEPTA pays for.'],
+  ['Fundraisers', 'Leave School blank for district-wide.'],
+  ['Schools', 'The three buildings. Rarely changes.'],
+  ['New Here Panel', 'The two paragraphs beside the meeting list.'],
+  ['Budget Income', 'Money in. Drives the Budget tab.'],
+  ['Budget Spending', 'Money out. Drives the Budget tab.'],
+  ['Classroom Dollar Allocation', 'Students and amount claimed, per building.'],
+  ['Funded Requests', 'The approved-requests table.'],
+  [''],
+  ['THESE TWO FILL THEMSELVES IN'],
+  ['Requests', 'Staff funding requests arrive here. Use the Status column to track them.'],
+  ['Classroom Dollar Claims', 'Classroom dollar claims arrive here. Date Paid and Check Number are yours to fill in.'],
+  [''],
+  ['The budget figures are EXAMPLES until someone replaces them. While Settings >'],
+  ['budgetStatus says "example", the website shows a notice saying so. Change it to'],
+  ['"live" once the real numbers are in.']
+];
+
+/* ------------------------------------------------------------------ */
 /* One-time setup                                                      */
 /* ------------------------------------------------------------------ */
 
@@ -229,49 +348,34 @@ function setupSheet() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   var created = [];
 
+  buildStartHere_(ss, created);
+
   Object.keys(SEED).forEach(function (tabName) {
     if (ss.getSheetByName(tabName)) return;
     var def = SEED[tabName];
     var sheet = ss.insertSheet(tabName);
 
-    sheet.getRange(1, 1, 1, def.headers.length)
-      .setValues([def.headers])
-      .setFontWeight('bold')
-      .setBackground('#2d1b5e')
-      .setFontColor('#ffffff');
-
+    writeHeader_(sheet, def.headers);
     if (def.rows.length) {
       sheet.getRange(2, 1, def.rows.length, def.headers.length)
         .setNumberFormat('@')
         .setValues(def.rows);
     }
-
-    sheet.setFrozenRows(1);
-    for (var c = 1; c <= def.headers.length; c++) sheet.autoResizeColumn(c);
+    dressTab_(sheet, tabName, def.headers.length);
     created.push(tabName);
   });
 
   if (!ss.getSheetByName(TABS.REQUESTS)) {
     var req = ss.insertSheet(TABS.REQUESTS);
-    req.getRange(1, 1, 1, REQUEST_HEADERS.length)
-      .setValues([REQUEST_HEADERS])
-      .setFontWeight('bold')
-      .setBackground('#2d1b5e')
-      .setFontColor('#ffffff');
-    req.setFrozenRows(1);
-    req.setColumnWidth(1, 130);
-    req.setColumnWidth(7, 240);
-    req.setColumnWidth(12, 320);
+    writeHeader_(req, REQUEST_HEADERS);
+    dressTab_(req, TABS.REQUESTS, REQUEST_HEADERS.length);
     created.push(TABS.REQUESTS);
   }
 
   if (!ss.getSheetByName(TABS.CLAIMS)) {
     var cl = ss.insertSheet(TABS.CLAIMS);
-    cl.getRange(1, 1, 1, CLAIM_HEADERS.length)
-      .setValues([CLAIM_HEADERS])
-      .setFontWeight('bold').setBackground('#2d1b5e').setFontColor('#ffffff');
-    cl.setFrozenRows(1);
-    cl.setColumnWidth(1, 130);
+    writeHeader_(cl, CLAIM_HEADERS);
+    dressTab_(cl, TABS.CLAIMS, CLAIM_HEADERS.length);
     created.push(TABS.CLAIMS);
   }
 
@@ -279,29 +383,135 @@ function setupSheet() {
   if (blank && ss.getSheets().length > 1 && blank.getLastRow() === 0) ss.deleteSheet(blank);
 
   addNotes_(ss);
+  orderTabs_(ss);
 
   SpreadsheetApp.getUi().alert(
     created.length
-      ? 'Created: ' + created.join(', ') + '\n\nNext: create the two web app deployments described at the top of Code.gs.'
-      : 'All tabs already exist. Nothing changed.'
+      ? 'Set up: ' + created.join(', ') +
+        '\n\nOpen the "Start Here" tab first.\n\nNext: create the two web app deployments described at the top of Code.gs.'
+      : 'Everything already exists. Nothing changed.'
   );
+}
+
+function writeHeader_(sheet, headers) {
+  sheet.getRange(1, 1, 1, headers.length)
+    .setValues([headers])
+    .setFontWeight('bold')
+    .setBackground('#2d1b5e')
+    .setFontColor('#ffffff')
+    .setVerticalAlignment('middle');
+  sheet.setFrozenRows(1);
+  sheet.setRowHeight(1, 34);
+}
+
+/**
+ * Everything that makes a tab pleasant to work in: dropdowns instead of
+ * free text, real tick boxes, date pickers, currency formatting, readable
+ * column widths, row banding, and a warning if someone edits row 1 (the
+ * script finds columns by their heading, so renaming one breaks the site).
+ */
+function dressTab_(sheet, tabName, width) {
+  var cfg = TAB_RULES[tabName] || {};
+  var LAST = 500;
+
+  (cfg.rules || []).forEach(function (r) {
+    var range = sheet.getRange(2, r.col, LAST - 1, 1);
+
+    if (r.type === 'checkbox') {
+      range.insertCheckboxes();
+    } else if (r.type === 'list' || r.type === 'listOpen') {
+      range.setDataValidation(
+        SpreadsheetApp.newDataValidation()
+          .requireValueInList(r.values, true)
+          .setAllowInvalid(r.type === 'listOpen')
+          .setHelpText(r.help || 'Pick one from the list.')
+          .build());
+    } else if (r.type === 'date') {
+      range.setNumberFormat('yyyy-mm-dd');
+      range.setDataValidation(
+        SpreadsheetApp.newDataValidation()
+          .requireDate()
+          .setAllowInvalid(true)
+          .setHelpText(r.help || 'Use the calendar picker so the website can read it.')
+          .build());
+    } else if (r.type === 'money') {
+      range.setNumberFormat('$#,##0.00');
+    }
+  });
+
+  var widths = cfg.widths || {};
+  Object.keys(widths).forEach(function (col) {
+    sheet.setColumnWidth(parseInt(col, 10), widths[col]);
+  });
+  for (var c = 1; c <= width; c++) {
+    if (!widths[c]) {
+      sheet.autoResizeColumn(c);
+      if (sheet.getColumnWidth(c) < 90) sheet.setColumnWidth(c, 90);
+      if (sheet.getColumnWidth(c) > 420) sheet.setColumnWidth(c, 420);
+    }
+  }
+
+  try {
+    sheet.getRange(2, 1, LAST - 1, width)
+      .applyRowBanding(SpreadsheetApp.BandingTheme.LIGHT_GREY, false, false);
+  } catch (err) { /* banding already applied */ }
+
+  try {
+    sheet.getRange(1, 1, 1, width)
+      .protect()
+      .setWarningOnly(true)
+      .setDescription('Headings are read by the website - renaming one breaks it.');
+  } catch (err) { /* protection unavailable on this plan */ }
+}
+
+function buildStartHere_(ss, created) {
+  if (ss.getSheetByName('Start Here')) return;
+  var sheet = ss.insertSheet('Start Here');
+
+  START_HERE.forEach(function (row, i) {
+    sheet.getRange(i + 1, 1, 1, Math.max(row.length, 1)).setValues([row.length ? row : ['']]);
+  });
+
+  sheet.getRange('A1').setFontSize(20).setFontWeight('bold').setFontColor('#2d1b5e');
+  ['A6', 'A10', 'A13', 'A29'].forEach(function (a) {
+    sheet.getRange(a).setFontWeight('bold').setFontColor('#6d28d9');
+  });
+  sheet.getRange(14, 1, 14, 1).setFontWeight('bold');
+  sheet.getRange(30, 1, 2, 1).setFontWeight('bold');
+  sheet.setColumnWidth(1, 250);
+  sheet.setColumnWidth(2, 520);
+  sheet.getRange(1, 1, START_HERE.length, 2).setVerticalAlignment('top').setWrap(true);
+  sheet.setHiddenGridlines(true);
+  created.push('Start Here');
+}
+
+function orderTabs_(ss) {
+  TAB_ORDER.forEach(function (name, i) {
+    var sheet = ss.getSheetByName(name);
+    if (!sheet) return;
+    ss.setActiveSheet(sheet);
+    ss.moveActiveSheet(i + 1);
+  });
+  var first = ss.getSheetByName('Start Here');
+  if (first) ss.setActiveSheet(first);
 }
 
 function addNotes_(ss) {
   var settings = ss.getSheetByName(TABS.SETTINGS);
   if (settings) {
     settings.getRange('A1').setNote(
-      'Edit values in column B. Do not rename tabs or header rows — the website reads them by name.\n\n' +
-      'Dates use YYYY-MM-DD. Past meetings and events drop off the website automatically, ' +
-      'so old rows can stay as a record.'
-    );
+      'Edit values in column B only. Do not rename tabs or headings - the website reads them by name.');
+    settings.getRange('B1').setNote(
+      'budgetStatus: leave as "example" until real figures are in, then change to "live".');
   }
   var req = ss.getSheetByName(TABS.REQUESTS);
   if (req) {
     req.getRange('C1').setNote(
-      'Status is yours to manage. Suggested values: New, Reviewing, Approved, ' +
-      'Partially approved, Declined, Purchased. The website never reads this tab.'
-    );
+      'Yours to manage. The website never reads this tab.');
+  }
+  var claims = ss.getSheetByName(TABS.CLAIMS);
+  if (claims) {
+    claims.getRange('O1').setNote('Fill in when the reimbursement is paid.');
   }
 }
 

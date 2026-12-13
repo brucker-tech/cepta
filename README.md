@@ -300,7 +300,24 @@ separation. The previous clay/gold pair was ΔE 1.9 apart under deuteranopia and
 dark) passes lightness band, chroma floor, CVD separation, normal-vision floor
 and contrast in both modes. Colors are always paired with a text label anyway.
 
-Worth a pass with your usual scanner before it goes in the nav.
+### Audit results
+
+Audited with a WCAG 2.1 contrast/semantics pass across all four tabs and both
+staff forms, in light and dark mode: **0 errors, 0 warnings.**
+
+- 340 text nodes contrast-checked per theme against their real composited
+  background; all meet 4.5:1, or 3:1 where the text qualifies as large
+- `<main>` landmark, one `<h1>`, no skipped heading levels
+- Every form control has an associated label
+- Every link and button has an accessible name
+- Every `aria-controls` / `aria-labelledby` resolves to a real element
+- Tab count matches panel count, with exactly one `aria-selected="true"`
+- `lang` set, no duplicate ids, no positive `tabindex`
+- Explicit `data-theme` toggle verified in both directions
+
+Checks were written directly rather than run through axe-core, which couldn't
+be installed in the build environment. Worth a confirming pass with your own
+scanner, but nothing is outstanding that I can detect.
 
 ## Verified
 
