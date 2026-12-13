@@ -184,7 +184,18 @@ immediately via **CEPTA Website → Publish changes now**.
 Past meetings and events drop off the site automatically, so old rows can stay
 as a record.
 
-## The budget tab ships with EXAMPLE figures
+## The budget tab is hidden until the figures are real
+
+The Budget tab does not appear in the navigation at all while
+`budgetStatus` in the Settings tab is anything other than `live`. The tab
+button is hidden, the panel is unreachable, and `#budget` deep links fall back
+to About — so the seeded example numbers are never shown to the public.
+
+Set `budgetStatus` to `live` once the Treasurer's real figures are in the
+Budget Income / Budget Spending tabs, and the tab appears on its own within
+five minutes. No code change, no redeploy.
+
+## The seeded budget figures are EXAMPLES
 
 **The numbers currently on the Budget tab are invented placeholders.** They
 exist so the layout can be reviewed, and the page says so in a visible notice.

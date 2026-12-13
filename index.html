@@ -98,6 +98,7 @@
   }
   .tab:hover { color: var(--fg); }
   .tab[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab[hidden] { display: none !important; }
 
   /* Facts strip. Note: these live in CSS, not inline styles -- an inline
      margin:0 here overrides .wrap's margin:0 auto and shunts the strip left. */
@@ -272,6 +273,9 @@
   /* With JS on, only the selected panel shows. With JS off, every panel
      stays visible so nothing is unreachable. */
   .js .panel[hidden] { display: none; }
+  /* With JS off every panel shows, except the budget one while its figures
+     are still placeholders. */
+  .budget-panel[hidden] { display: none !important; }
   .panel-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .js .tabbar { display: block; }
   .no-js-divider { border-top: 1px solid var(--line); }
@@ -302,7 +306,7 @@
   <div class="wrap" role="tablist">
     <a class="tab" href="#information" role="tab" id="tab-information" aria-controls="information" aria-selected="true">About CEPTA</a>
     <a class="tab" href="#request" role="tab" id="tab-request" aria-controls="request" aria-selected="false">Request Support</a>
-    <a class="tab" href="#budget" role="tab" id="tab-budget" aria-controls="budget" aria-selected="false">Budget</a>
+    <a class="tab" href="#budget" role="tab" id="tab-budget" aria-controls="budget" aria-selected="false" hidden>Budget</a>
     <a class="tab" href="#news" role="tab" id="tab-news" aria-controls="news" aria-selected="false">News &amp; Events</a>
   </div>
 </nav>
@@ -500,7 +504,7 @@
 </div>
 
 <!-- ======================= BUDGET ======================= -->
-<div class="panel no-js-divider" id="budget" role="tabpanel" aria-labelledby="tab-budget" tabindex="-1" hidden>
+<div class="panel no-js-divider budget-panel" id="budget" role="tabpanel" aria-labelledby="tab-budget" tabindex="-1" hidden>
   <section>
     <div class="wrap">
       <div class="shead">
@@ -658,6 +662,11 @@
   var REQUEST_URL = "";
 
   var PANELS = ["information", "request", "budget", "news"];
+
+  /* The Budget tab stays out of the navigation until the Treasurer's real
+     figures are in. The sheet's budgetStatus setting flips it on; until then
+     the seeded example numbers are never shown to the public. */
+  var budgetLive = false;
   var SCHOOL_KEYS = { locust: "locust", grant: "grant", mcms: "mcms" };
 
   document.documentElement.className += " js";
@@ -717,6 +726,7 @@
 
   function showPanel(name, focus) {
     if (PANELS.indexOf(name) === -1) name = PANELS[0];
+    if (name === "budget" && !budgetLive) name = PANELS[0];
     PANELS.forEach(function (id) {
       var panel = document.getElementById(id);
       var tab = document.getElementById("tab-" + id);
@@ -811,8 +821,14 @@
   function renderBudget(b) {
     if (!b || typeof b !== "object") return;
 
+    /* Only publish the budget once the sheet says the figures are real. */
+    budgetLive = String(b.status || "").toLowerCase() === "live";
+    var tab = document.getElementById("tab-budget");
+    if (tab) tab.hidden = !budgetLive;
+    if (!budgetLive) return;
+
     var flag = document.getElementById("budget-flag");
-    if (flag) flag.hidden = String(b.status || "").toLowerCase() !== "example";
+    if (flag) flag.hidden = true;
 
     if (b.intro) setText("budget-intro", b.intro);
 
