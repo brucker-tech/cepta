@@ -115,6 +115,7 @@
   .banner { border-radius:12px; padding:1.15rem 1.3rem; margin-bottom:1.6rem; }
   .banner h2 { font-size:1.1rem; font-variation-settings:"wght" 700; margin-bottom:.4rem; }
   .banner p { font-size:.93rem; }
+  .banner p + p { margin-top:.6rem; }
   .banner.bad { background:var(--bad-soft); color:var(--bad); }
   .banner.warn { background:var(--warn-soft); color:var(--warn); }
   .banner.bad p, .banner.warn p { color:inherit; }
@@ -389,6 +390,124 @@
       </fieldset>
 
       <fieldset>
+        <legend>What kind of request is this?</legend>
+        <div class="field">
+          <label for="f_category">Category <span class="req" aria-hidden="true">*</span></label>
+          <select id="f_category">
+            <option value="">Choose&hellip;</option>
+            <option>Classroom supplies</option>
+            <option>Games &amp; activities</option>
+            <option>Software or subscription</option>
+            <option>Technology &amp; devices</option>
+            <option>Books &amp; curriculum</option>
+            <option>Event or field trip materials</option>
+            <option>Furniture</option>
+            <option>Other</option>
+          </select>
+          <div class="err" id="err-f_category">Please pick a category.</div>
+        </div>
+      </fieldset>
+
+      <div id="software-block" hidden>
+        <div class="banner warn">
+          <h2>Software is handled differently</h2>
+          <p>You cannot buy software yourself, and CEPTA cannot buy it either. <strong>The District purchases all software, and CEPTA reimburses the District.</strong> That keeps every licence under the district agreements that cover student data.</p>
+          <p>Software also has to be building-wide, not an individual account &mdash; for example MCMS gets it while Grant and Locust do not. Requests for a single teacher login cannot be approved.</p>
+          <p>Sending this form also opens a ticket with District IT, who review the software before anything is ordered.</p>
+        </div>
+
+        <fieldset>
+          <legend>About the software</legend>
+
+          <div class="field">
+            <label for="f_swName">Software name <span class="req" aria-hidden="true">*</span>
+              <span class="hint">The product name as the vendor writes it, plus the edition or tier if there is one.</span>
+            </label>
+            <input type="text" id="f_swName" maxlength="200">
+            <div class="err" id="err-f_swName">Please name the software.</div>
+          </div>
+
+          <div class="field">
+            <label>Which buildings get it? <span class="req" aria-hidden="true">*</span>
+              <span class="hint">Building-wide only. Tick every building that would use it.</span>
+            </label>
+            <div class="check"><input type="checkbox" id="f_swLocust" name="f_swBuilding" value="Locust">
+              <label for="f_swLocust">Locust Elementary</label></div>
+            <div class="check"><input type="checkbox" id="f_swGrant" name="f_swBuilding" value="Grant">
+              <label for="f_swGrant">Grant Intermediate</label></div>
+            <div class="check"><input type="checkbox" id="f_swMcms" name="f_swBuilding" value="MCMS">
+              <label for="f_swMcms">MCMS</label></div>
+            <div class="check"><input type="checkbox" id="f_swDistrict" name="f_swBuilding" value="District-wide">
+              <label for="f_swDistrict">District-wide &mdash; all three buildings</label></div>
+            <div class="err" id="err-f_swBuilding">Pick at least one building.</div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="f_swImpact">Do students use it? <span class="req" aria-hidden="true">*</span></label>
+              <select id="f_swImpact">
+                <option value="">Choose&hellip;</option>
+                <option>Yes &mdash; students log in or use it directly</option>
+                <option>Yes &mdash; students use it, but only on a teacher's screen</option>
+                <option>No &mdash; staff only</option>
+              </select>
+              <div class="err" id="err-f_swImpact">Please answer this.</div>
+            </div>
+            <div class="field">
+              <label for="f_swBilling">How is it billed? <span class="req" aria-hidden="true">*</span></label>
+              <select id="f_swBilling">
+                <option value="">Choose&hellip;</option>
+                <option>One-time purchase &mdash; no renewal</option>
+                <option>Monthly subscription</option>
+                <option>Annual subscription</option>
+                <option>Per-student or per-seat licence</option>
+                <option>Not sure</option>
+              </select>
+              <div class="err" id="err-f_swBilling">Please answer this.</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f_swData">Does it collect or store student information? <span class="req" aria-hidden="true">*</span>
+              <span class="hint">Names, logins, grades, work products, anything tied to a student. If you are not sure, say so &mdash; IT will check.</span>
+            </label>
+            <select id="f_swData">
+              <option value="">Choose&hellip;</option>
+              <option>Yes</option>
+              <option>No</option>
+              <option>Not sure</option>
+            </select>
+            <div class="err" id="err-f_swData">Please answer this.</div>
+          </div>
+
+          <div class="row">
+            <div class="field">
+              <label for="f_swUsers">Roughly how many people would use it?</label>
+              <input type="number" id="f_swUsers" min="1" step="1" inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="f_swSignIn">How do people sign in?</label>
+              <select id="f_swSignIn">
+                <option value="">Choose&hellip;</option>
+                <option>Google sign-in with district accounts</option>
+                <option>Clever or another rostering tool</option>
+                <option>Separate username and password</option>
+                <option>No accounts &mdash; open to anyone with the link</option>
+                <option>Not sure</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="f_swExisting">Is anything like this already in use in the district?
+              <span class="hint">If a building already pays for something similar, IT may be able to add you to it instead.</span>
+            </label>
+            <input type="text" id="f_swExisting" maxlength="300">
+          </div>
+        </fieldset>
+      </div>
+
+      <fieldset id="fulfil-block">
         <legend>If approved</legend>
         <div class="radios">
           <label class="radio">
@@ -405,28 +524,20 @@
         <div class="err" id="err-f_fulfil">Pick one.</div>
       </fieldset>
 
+      <fieldset id="fulfil-software" hidden>
+        <legend>If approved</legend>
+        <p style="margin:0;font-size:.93rem;color:var(--muted);">
+          District IT places the order and CEPTA reimburses the District. There is nothing to choose here,
+          and nothing for you to buy.
+        </p>
+      </fieldset>
+
       <details>
         <summary><span>Add more detail <span class="shint">&mdash; optional, but it helps your case</span></span></summary>
         <div class="inner">
-          <div class="row">
-            <div class="field">
-              <label for="f_category">Category</label>
-              <select id="f_category">
-                <option value="">Choose&hellip;</option>
-                <option>Classroom supplies</option>
-                <option>Games &amp; activities</option>
-                <option>Software or subscription</option>
-                <option>Technology &amp; devices</option>
-                <option>Books &amp; curriculum</option>
-                <option>Event or field trip materials</option>
-                <option>Furniture</option>
-                <option>Other</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="f_neededBy">Needed by</label>
-              <input type="date" id="f_neededBy">
-            </div>
+          <div class="field">
+            <label for="f_neededBy">Needed by</label>
+            <input type="date" id="f_neededBy">
           </div>
           <div class="field">
             <label for="f_recurring">One-time or recurring?</label>
@@ -505,13 +616,15 @@
       sub: "For anything beyond classroom dollars.",
       required: ["f_name", "f_school", "f_grade", "f_item", "f_vendor", "f_price",
                  "f_qty", "f_students", "f_justification", "f_principal",
-                 "f_principalEmail", "f_classroomUsed"],
+                 "f_principalEmail", "f_classroomUsed", "f_category"],
       checks: ["f_approved"],
       radios: ["f_fulfil"],
       fields: ["f_name", "f_school", "f_grade", "f_contact", "f_item", "f_vendor", "f_url",
                "f_price", "f_qty", "f_students", "f_justification", "f_principal",
                "f_principalEmail", "f_classroomUsed", "f_category", "f_neededBy",
-               "f_recurring", "f_notes"]
+               "f_recurring", "f_notes",
+               "f_swName", "f_swImpact", "f_swBilling", "f_swData",
+               "f_swUsers", "f_swSignIn", "f_swExisting"]
     }
   };
 
@@ -588,12 +701,60 @@
     window.scrollTo({ top: 0, behavior: "auto" });
   }
 
+  /* ---- software mode ----
+
+     Software is the one category staff cannot buy and CEPTA cannot buy either:
+     the District purchases it so the licence sits under the district agreements
+     that cover student data, and CEPTA reimburses the District afterwards. So
+     picking it swaps the fulfilment choice for a fixed notice and turns on a
+     block of questions District IT needs before anything is ordered. */
+
+  var SOFTWARE_CATEGORY = "Software or subscription";
+  var SOFTWARE_REQUIRED = ["f_swName", "f_swImpact", "f_swBilling", "f_swData"];
+  var SOFTWARE_FULFIL = "District purchases, CEPTA reimburses the District";
+
+  function isSoftware() { return val("f_category") === SOFTWARE_CATEGORY; }
+
+  function softwareBuildings() {
+    return Array.prototype.slice
+      .call(document.querySelectorAll('input[name="f_swBuilding"]:checked'))
+      .map(function (b) { return b.value; });
+  }
+
+  function syncSoftware() {
+    var on = isSoftware();
+    var block = el("software-block");
+    var radios = el("fulfil-block");
+    var fixed = el("fulfil-software");
+    if (block) block.hidden = !on;
+    if (radios) radios.hidden = on;
+    if (fixed) fixed.hidden = !on;
+
+    /* Clearing the radios keeps a stale pick from riding along if someone
+       chooses software after already answering that question. */
+    if (on) {
+      Array.prototype.forEach.call(
+        document.querySelectorAll('input[name="f_fulfil"]'),
+        function (r) { r.checked = false; });
+      var e = el("err-f_fulfil");
+      if (e) e.classList.remove("show");
+    } else {
+      SOFTWARE_REQUIRED.forEach(function (id) { showError(id, false); });
+      var eb = el("err-f_swBuilding");
+      if (eb) eb.classList.remove("show");
+    }
+  }
+
   /* ---- validation ---- */
 
   function validate(spec) {
     var firstBad = null;
+    var software = spec.form === "form-funding" && isSoftware();
 
-    spec.required.forEach(function (id) {
+    var required = spec.required.slice();
+    if (software) required = required.concat(SOFTWARE_REQUIRED);
+
+    required.forEach(function (id) {
       var v = val(id);
       var bad = !v;
       if (!bad && (id === "c_students" || id === "f_qty" || id === "f_students")) bad = !(parseInt(v, 10) >= 1);
@@ -610,11 +771,20 @@
     });
 
     (spec.radios || []).forEach(function (name) {
+      /* In software mode the fulfilment choice is made for them, so there is
+         nothing to pick and nothing to flag. */
+      if (software && name === "f_fulfil") return;
       var bad = !document.querySelector('input[name="' + name + '"]:checked');
       var e = el("err-" + name);
       if (e) e.classList.toggle("show", bad);
       if (bad && !firstBad) firstBad = document.querySelector('input[name="' + name + '"]');
     });
+
+    if (software && !softwareBuildings().length) {
+      var eb = el("err-f_swBuilding");
+      if (eb) eb.classList.add("show");
+      if (!firstBad) firstBad = el("f_swLocust");
+    }
 
     if (spec.form === "form-funding") {
       var u = val("f_url");
@@ -640,6 +810,10 @@
       var picked = document.querySelector('input[name="' + name + '"]:checked');
       out[name.slice(2)] = picked ? picked.value : "";
     });
+    if (type === "funding" && isSoftware()) {
+      out.swBuildings = softwareBuildings().join(", ");
+      out.fulfil = SOFTWARE_FULFIL;
+    }
     return out;
   }
 
@@ -683,11 +857,28 @@
         });
     });
 
-    spec.required.concat(spec.checks || []).forEach(function (id) {
-      var f = el(id);
-      if (f) f.addEventListener("input", function () { showError(id, false); });
-      if (f && f.type === "checkbox") f.addEventListener("change", function () { showError(id, false); });
-    });
+    spec.required.concat(spec.checks || [], type === "funding" ? SOFTWARE_REQUIRED : [])
+      .forEach(function (id) {
+        var f = el(id);
+        if (!f) return;
+        f.addEventListener("input", function () { showError(id, false); });
+        if (f.type === "checkbox") f.addEventListener("change", function () { showError(id, false); });
+        if (f.tagName === "SELECT") f.addEventListener("change", function () { showError(id, false); });
+      });
+
+    if (type === "funding") {
+      var cat = el("f_category");
+      if (cat) cat.addEventListener("change", syncSoftware);
+      Array.prototype.forEach.call(
+        document.querySelectorAll('input[name="f_swBuilding"]'),
+        function (b) {
+          b.addEventListener("change", function () {
+            var e = el("err-f_swBuilding");
+            if (e && softwareBuildings().length) e.classList.remove("show");
+          });
+        });
+      syncSoftware();
+    }
     (spec.radios || []).forEach(function (name) {
       Array.prototype.forEach.call(document.querySelectorAll('input[name="' + name + '"]'), function (r) {
         r.addEventListener("change", function () {

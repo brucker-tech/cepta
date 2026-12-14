@@ -39,6 +39,15 @@ var ALLOWED_DOMAIN = 'marengo165.org';
 var DEFAULT_REQUEST_EMAIL = 'cepta165@gmail.com';
 
 /**
+ * District IT's ticket queue. Every software or subscription request is copied
+ * here, because the District buys all software and CEPTA reimburses it.
+ */
+var IT_EMAIL = 'tickets@marengo165.incidentiq.com';
+
+/** The one category that routes through District IT. */
+var SOFTWARE_CATEGORY = 'Software or subscription';
+
+/**
  * CEPTA's real working budget, kept by the treasurer. The site reads it live
  * so nobody has to copy figures twice. Officers can repoint it from the
  * Settings tab (budgetSheetId) without touching this file.
@@ -73,7 +82,9 @@ var REQUEST_HEADERS = [
   'Amount Requested', 'Students Benefiting', 'Justification',
   'Principal', 'Principal Email', 'Principal Approved',
   'Classroom Dollars Used', 'If Approved', 'Category', 'Needed By',
-  'One-time/Recurring', 'Notes'
+  'One-time/Recurring', 'Notes',
+  'Software Name', 'Software Buildings', 'Student Impact', 'Billing',
+  'Student Data', 'Sign-in', 'Already In Use', 'Users', 'IT Notified'
 ];
 
 var CLAIM_HEADERS = [
@@ -1010,8 +1021,40 @@ function submitFundingRequest_(email, p) {
   }
   if (!p.approved) return { ok: false, message: 'CEPTA can only review requests a principal has already approved.' };
 
+  /* Software is validated again here, not just in the browser. The form hides
+     these questions for other categories, so a submission that claims to be
+     software without them did not come from the form as served. */
+  var category = clean_(p.category, 60);
+  var isSoftware = category === SOFTWARE_CATEGORY;
+  var sw = null;
+
+  if (isSoftware) {
+    sw = {
+      name:      clean_(p.swName, 200),
+      buildings: clean_(p.swBuildings, 200),
+      impact:    clean_(p.swImpact, 120),
+      billing:   clean_(p.swBilling, 120),
+      data:      clean_(p.swData, 40),
+      signIn:    clean_(p.swSignIn, 120),
+      existing:  clean_(p.swExisting, 300),
+      users:     clean_(p.swUsers, 20)
+    };
+    if (!sw.name)      return { ok: false, message: 'Please name the software.' };
+    if (!sw.buildings) return { ok: false, message: 'Please pick at least one building. Software has to be building-wide, not an individual account.' };
+    if (!sw.impact)    return { ok: false, message: 'Please say whether students use the software.' };
+    if (!sw.billing)   return { ok: false, message: 'Please say how the software is billed.' };
+    if (!sw.data)      return { ok: false, message: 'Please say whether the software collects student information.' };
+  }
+
   var url = clean_(p.url, 500);
   if (url && !/^https?:\/\//i.test(url)) url = '';
+
+  /* For software the answer is fixed, so it is set here rather than trusted
+     from the payload: the District buys it, CEPTA reimburses the District. */
+  var fulfil = isSoftware
+    ? 'District purchases, CEPTA reimburses the District'
+    : clean_(p.fulfil, 80);
+  if (!isSoftware && !fulfil) return { ok: false, message: 'Please choose what happens if this is approved.' };
 
   var total = price * qty;
   /* Reply-to is attacker-controlled text, and it is sent to CEPTA's inbox.
@@ -1039,9 +1082,14 @@ function submitFundingRequest_(email, p) {
       price, qty, total, students,
       safeCell_(justification),
       safeCell_(principal), safeCell_(principalEmail), p.approved ? 'Yes' : 'No',
-      safeCell_(clean_(p.classroomUsed, 80)), safeCell_(clean_(p.fulfil, 80)),
-      safeCell_(clean_(p.category, 60)), toIsoDate_(p.neededBy),
-      safeCell_(clean_(p.recurring, 60)), safeCell_(clean_(p.notes, 2000))
+      safeCell_(clean_(p.classroomUsed, 80)), safeCell_(fulfil),
+      safeCell_(category), toIsoDate_(p.neededBy),
+      safeCell_(clean_(p.recurring, 60)), safeCell_(clean_(p.notes, 2000)),
+      safeCell_(sw ? sw.name : ''), safeCell_(sw ? sw.buildings : ''),
+      safeCell_(sw ? sw.impact : ''), safeCell_(sw ? sw.billing : ''),
+      safeCell_(sw ? sw.data : ''), safeCell_(sw ? sw.signIn : ''),
+      safeCell_(sw ? sw.existing : ''), safeCell_(sw ? sw.users : ''),
+      sw ? IT_EMAIL : ''
     ]);
   } finally { lock.releaseLock(); }
 
@@ -1057,21 +1105,36 @@ function submitFundingRequest_(email, p) {
     row_('Amount requested', money_(total)) +
     row_('Students benefiting', students) +
     row_('Needed by', toIsoDate_(p.neededBy)) +
-    row_('Category', clean_(p.category, 60)) +
+    row_('Category', category) +
     row_('One-time / recurring', clean_(p.recurring, 60)) +
     row_('Classroom dollars', clean_(p.classroomUsed, 80)) +
-    row_('If approved', clean_(p.fulfil, 80)) +
+    row_('If approved', fulfil) +
     row_('Principal', principal + ' (' + principalEmail + ')') +
     (contact && !isEmail_(contact) ? row_('Preferred contact', contact) : '');
+
+  var softwareDetail = !sw ? '' :
+    row_('Software', sw.name) +
+    row_('Buildings', sw.buildings) +
+    row_('Student use', sw.impact) +
+    row_('Billing', sw.billing) +
+    row_('Stores student information', sw.data) +
+    (sw.users ? row_('Approximate users', sw.users) : '') +
+    (sw.signIn ? row_('Sign-in', sw.signIn) : '') +
+    (sw.existing ? row_('Already in use', sw.existing) : '');
 
   try {
     sendMail_({
       to: to, cc: [email, principalEmail].join(','), replyTo: replyTo,
       subject: '[' + ticketId + '] ' + item + ' \u2014 ' + money_(total) + ' \u2014 ' + school,
       heading: 'Staff financial request', ticketId: ticketId,
-      who: name + ' \u00b7 ' + email, stamp: stamp, detail: detail,
+      who: name + ' \u00b7 ' + email, stamp: stamp,
+      detail: detail + softwareDetail,
       blocks: [
         { label: 'What the money is for', text: justification },
+        sw ? { label: 'This is a software request',
+               text: 'The District purchases the licence and CEPTA reimburses the District. ' +
+                     'A copy has gone to District IT at ' + IT_EMAIL + ' for review. ' +
+                     'Nothing should be ordered until IT has signed off.' } : null,
         { label: 'Principal approval', text: principal + ' has approved this request. This email copies them, so a reply-all stands as the approval record.' },
         clean_(p.notes, 2000) ? { label: 'Additional notes', text: clean_(p.notes, 2000) } : null
       ],
@@ -1082,6 +1145,54 @@ function submitFundingRequest_(email, p) {
     return { ok: true, ticketId: ticketId,
       message: 'Your request was recorded as ' + ticketId + ', but the email notification did not go out. ' +
                'Mention the ticket number to a CEPTA officer so they can check.' };
+  }
+
+  /* District IT gets its own ticket. This is sent separately rather than as a
+     cc so the subject reads as a software review request, and so a failure
+     here cannot lose the CEPTA submission that already went out. */
+  var itSent = false;
+  if (sw) {
+    try {
+      sendMail_({
+        to: IT_EMAIL, cc: [email, principalEmail].join(','), replyTo: replyTo,
+        subject: 'Software review \u2014 ' + sw.name + ' \u2014 ' + sw.buildings + ' [' + ticketId + ']',
+        heading: 'Software review request', ticketId: ticketId,
+        who: name + ' \u00b7 ' + email, stamp: stamp,
+        detail: softwareDetail +
+          row_('Requested by', name + ' (' + school + ', ' + grade + ')') +
+          row_('Principal', principal + ' (' + principalEmail + ')') +
+          row_('Cost', money_(price) + (qty > 1 ? ' \u00d7 ' + qty + ' = ' + money_(total) : '')) +
+          row_('Vendor', vendor) +
+          (url ? '<tr><td style="padding:7px 14px 7px 0;color:#5d556e;vertical-align:top;">Link</td>' +
+            '<td style="padding:7px 0;"><a href="' + escapeHtml_(url) + '">' + escapeHtml_(url) + '</a></td></tr>' : '') +
+          row_('Needed by', toIsoDate_(p.neededBy)),
+        blocks: [
+          { label: 'Why it is wanted', text: justification },
+          { label: 'How this is paid for',
+            text: 'CEPTA has been asked to fund this. Per district practice the District purchases the ' +
+                  'licence and CEPTA reimburses the District, so this is a purchase request for IT, ' +
+                  'not a notification. The requester has been told not to buy anything.' },
+          clean_(p.notes, 2000) ? { label: 'Additional notes', text: clean_(p.notes, 2000) } : null
+        ],
+        footer: 'Sent automatically by the CEPTA request form. Reply to reach the requester.'
+      });
+      itSent = true;
+    } catch (err) {
+      console.error('IT mail failed for ' + ticketId + ': ' + err);
+    }
+  }
+
+  if (sw && !itSent) {
+    return { ok: true, ticketId: ticketId,
+      message: 'CEPTA has your request as ' + ticketId + ', but the copy to District IT did not go out. ' +
+               'Please forward your confirmation email to ' + IT_EMAIL + ' so they can start the review.' };
+  }
+
+  if (sw) {
+    return { ok: true, ticketId: ticketId,
+      message: 'CEPTA has your request, and your principal is copied. District IT has also been sent the ' +
+               'software details for review. Remember that the District places the order and CEPTA ' +
+               'reimburses the District \u2014 please do not buy anything yourself.' };
   }
 
   return { ok: true, ticketId: ticketId,
