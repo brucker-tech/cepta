@@ -220,8 +220,10 @@
   .tile .tnote { font-size: 0.82rem; color: var(--muted); margin-top: 0.4rem; }
 
   .bars { margin: 0; padding: 0; list-style: none; display: grid; gap: 2px; }
-  .bar-row { display: grid; grid-template-columns: minmax(96px, 1.1fr) minmax(0, 2.6fr) auto; gap: 0.9rem; align-items: center; padding: 0.3rem 0; min-width: 0; }
-  .bar-label { font-size: 0.92rem; min-width: 0; overflow-wrap: anywhere; }
+  .bar-row { display: grid; grid-template-columns: minmax(118px, 1.35fr) minmax(0, 2.4fr) auto; gap: 0.9rem; align-items: center; padding: 0.3rem 0; min-width: 0; }
+  /* break-word, not anywhere: long line-item names from the budget sheet
+     should wrap at their own boundaries, not split mid-word. */
+  .bar-label { font-size: 0.92rem; min-width: 0; overflow-wrap: break-word; hyphens: auto; }
   .bar-track { background: var(--surface); border-radius: 4px; height: 20px; min-width: 0; }
   :root[data-theme="dark"] .bar-track, .band .bar-track { background: var(--bg); }
   .bar-fill { height: 100%; border-radius: 4px; background: var(--bar, var(--accent)); min-width: 3px; }
@@ -284,6 +286,24 @@
   /* With JS off every panel shows, except the budget one while its figures
      are still placeholders. */
   .budget-panel[hidden] { display: none !important; }
+
+  /* Budget: progress toward a target, and the link out to the full workbook. */
+  .prog { background: var(--raised); border: 1px solid var(--line); border-radius: 14px; padding: 1.1rem 1.2rem 1.2rem; }
+  .prog h3 { font-family: var(--font-display); font-size: 1.02rem; margin: 0 0 0.15rem; }
+  .prog .pmeta { font-size: 0.86rem; color: var(--muted); margin-bottom: 0.7rem; }
+  .prog .bar-track { height: 10px; }
+  .prog .pfoot { font-size: 0.84rem; color: var(--muted); margin-top: 0.55rem; }
+  .prog .pfoot strong { color: var(--fg); font-variant-numeric: tabular-nums; }
+  .budget-cta {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 1.2rem; background: var(--raised); border: 1px solid var(--line);
+    border-radius: 16px; padding: 1.5rem;
+  }
+  .budget-cta h2 { margin: 0 0 0.3rem; }
+  .budget-cta .sub { margin: 0; max-width: 52ch; }
+  .budget-cta .btn { flex: 0 0 auto; }
+  .balances { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin: 0.9rem 0 0; padding: 0; list-style: none; font-size: 0.9rem; color: var(--muted); }
+  .balances strong { color: var(--fg); font-variant-numeric: tabular-nums; }
   .panel-heading { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .js .tabbar { display: block; }
   .no-js-divider { border-top: 1px solid var(--line); }
@@ -518,101 +538,61 @@
       <div class="shead">
         <div class="eyebrow">Transparency</div>
         <h2>Where the money goes</h2>
-        <p class="sub" id="budget-intro">Every dollar CEPTA raises comes from this community, so here is what came in and what went out. Figures are maintained by the Treasurer and reviewed at monthly meetings.</p>
-      </div>
-
-      <div class="flag" id="budget-flag">
-        <strong>Example figures</strong>
-        <p>These numbers are placeholders so the layout can be reviewed. They are replaced the moment the Treasurer enters real figures in the budget sheet, and this notice disappears on its own.</p>
+        <p class="sub" id="budget-intro">Every dollar CEPTA raises comes from this community. These are the headline figures for the school year, pulled straight from the Treasurer's budget. The full line-by-line workbook is linked at the bottom of this page.</p>
       </div>
 
       <dl class="tiles" id="budget-tiles">
-        <div class="tile lead"><dt>Raised this year</dt><dd>$12,480</dd><div class="tnote">Across 7 fundraisers</div></div>
-        <div class="tile"><dt>Spent this year</dt><dd>$9,145</dd><div class="tnote">Funding 23 approved requests</div></div>
-        <div class="tile"><dt>Available</dt><dd>$3,335</dd><div class="tnote">Including carryover</div></div>
+        <div class="tile lead"><dt>Raised so far</dt><dd>&mdash;</dd><div class="tnote">Loading the budget&hellip;</div></div>
       </dl>
 
-      <div class="split">
-        <div>
-          <div class="group-label">Where it came from</div>
-          <ul class="bars" id="budget-income">
-            <li class="bar-row"><div class="bar-label">Boosterthon</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">$4,120</div></li>
-            <li class="bar-row"><div class="bar-label">Color Run</div><div class="bar-track"><div class="bar-fill" style="width:66%"></div></div><div class="bar-value">$2,730</div></li>
-            <li class="bar-row"><div class="bar-label">Cherrydale</div><div class="bar-track"><div class="bar-fill" style="width:51%"></div></div><div class="bar-value">$2,090</div></li>
-            <li class="bar-row"><div class="bar-label">Butter Braids</div><div class="bar-track"><div class="bar-fill" style="width:36%"></div></div><div class="bar-value">$1,480</div></li>
-            <li class="bar-row"><div class="bar-label">Bowl-a-thon</div><div class="bar-track"><div class="bar-fill" style="width:27%"></div></div><div class="bar-value">$1,110</div></li>
-            <li class="bar-row"><div class="bar-label">Art to Remember</div><div class="bar-track"><div class="bar-fill" style="width:14%"></div></div><div class="bar-value">$595</div></li>
-            <li class="bar-row"><div class="bar-label">McScare Night</div><div class="bar-track"><div class="bar-fill" style="width:8%"></div></div><div class="bar-value">$355</div></li>
-          </ul>
-          <p class="chart-foot">Gross receipts before fundraiser costs.</p>
-        </div>
-
-        <div>
-          <div class="group-label">Where it went</div>
-          <ul class="bars" id="budget-spending">
-            <li class="bar-row"><div class="bar-label">Playground</div><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><div class="bar-value">$3,400</div></li>
-            <li class="bar-row"><div class="bar-label">Classroom dollars</div><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div><div class="bar-value">$2,106</div></li>
-            <li class="bar-row"><div class="bar-label">Assemblies</div><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><div class="bar-value">$1,350</div></li>
-            <li class="bar-row"><div class="bar-label">Family events</div><div class="bar-track"><div class="bar-fill" style="width:29%"></div></div><div class="bar-value">$985</div></li>
-            <li class="bar-row"><div class="bar-label">Field trips</div><div class="bar-track"><div class="bar-fill" style="width:22%"></div></div><div class="bar-value">$740</div></li>
-            <li class="bar-row"><div class="bar-label">Staff appreciation</div><div class="bar-track"><div class="bar-fill" style="width:16%"></div></div><div class="bar-value">$564</div></li>
-          </ul>
-          <p class="chart-foot">Approved requests and committee spending to date.</p>
-        </div>
-      </div>
+      <div class="split" id="budget-progress"></div>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap">
       <div class="shead">
-        <div class="eyebrow">Classroom dollars</div>
-        <h2>$6 per homeroom student</h2>
-        <p class="sub">Every homeroom teacher can claim $6 per student, once per school year. This is how much of each building's allocation has been claimed so far.</p>
+        <div class="eyebrow">The big pieces</div>
+        <h2>What raises the most, what costs the most</h2>
+        <p class="sub">The largest lines in each direction, by what has actually come in or gone out so far this year &mdash; not what was projected.</p>
       </div>
-      <ul class="cd-grid" id="classroom-dollars">
-        <li class="cd" style="--bar: var(--locust)">
-          <div class="cdname"><span class="dot" aria-hidden="true"></span>Locust</div>
-          <div class="bar-track cdbar"><div class="bar-fill" style="width:72%"></div></div>
-          <div class="cdmeta">$1,044 claimed of $1,452 &middot; 242 students</div>
-        </li>
-        <li class="cd" style="--bar: var(--grant)">
-          <div class="cdname"><span class="dot" aria-hidden="true"></span>Grant</div>
-          <div class="bar-track cdbar"><div class="bar-fill" style="width:55%"></div></div>
-          <div class="cdmeta">$630 claimed of $1,146 &middot; 191 students</div>
-        </li>
-        <li class="cd" style="--bar: var(--mcms)">
-          <div class="cdname"><span class="dot" aria-hidden="true"></span>MCMS</div>
-          <div class="bar-track cdbar"><div class="bar-fill" style="width:31%"></div></div>
-          <div class="cdmeta">$432 claimed of $1,392 &middot; 232 students</div>
-        </li>
-      </ul>
-      <p class="chart-foot">Unclaimed allocation does not roll over. If you have a homeroom and haven't claimed yours, the form is on the Request Support tab.</p>
+      <div class="split">
+        <div>
+          <div class="group-label">Where it came from</div>
+          <ul class="bars" id="budget-income"></ul>
+          <p class="chart-foot">Money actually received. Fundraisers still running show lower than their target.</p>
+        </div>
+        <div>
+          <div class="group-label">Where it went</div>
+          <ul class="bars" id="budget-spending"></ul>
+          <p class="chart-foot">Money actually paid out, including fundraiser costs.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section>
+  <section id="budget-staff-section">
     <div class="wrap">
       <div class="shead">
-        <div class="eyebrow">Recently funded</div>
-        <h2>What CEPTA has approved</h2>
-        <p class="sub">Approved staff requests, newest first. Amounts are what CEPTA paid.</p>
+        <div class="eyebrow">For staff</div>
+        <h2>What's still available to ask for</h2>
+        <p class="sub">The two pots staff draw from directly. Both are claimed through the Request Support tab.</p>
       </div>
-      <div class="table-scroll">
-        <table class="ledger" id="funded">
-          <thead>
-            <tr><th scope="col">Date</th><th scope="col">What</th><th scope="col">Building</th><th scope="col">Amount</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Nov 2026</td><td>Leveled reader sets for second grade</td><td>Locust</td><td class="amt">$480</td></tr>
-            <tr><td>Nov 2026</td><td>Gaga ball pit</td><td>Grant</td><td class="amt">$1,250</td></tr>
-            <tr><td>Oct 2026</td><td>Author visit and assembly</td><td>District-wide</td><td class="amt">$900</td></tr>
-            <tr><td>Oct 2026</td><td>Robotics club parts</td><td>MCMS</td><td class="amt">$615</td></tr>
-            <tr><td>Sep 2026</td><td>Indoor recess games</td><td>Locust</td><td class="amt">$240</td></tr>
-          </tbody>
-        </table>
+      <ul class="cd-grid" id="budget-staff"></ul>
+      <p class="chart-foot">Classroom dollars do not roll over at the end of the year. If you have a homeroom and haven't claimed yours, the form is on the Request&nbsp;Support tab.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <div class="budget-cta">
+        <div>
+          <h2 id="budget-cta-title">See the full budget</h2>
+          <p class="sub">Every line item, budgeted against actual, kept by the Treasurer and reviewed at monthly meetings. It opens read-only &mdash; no sign-in needed.</p>
+        </div>
+        <a class="btn" id="budget-link" href="#budget" target="_blank" rel="noopener noreferrer" aria-disabled="true">Open the full budget</a>
       </div>
-      <p class="chart-foot" id="budget-asof">Figures as of December 11, 2026. Questions about the budget are welcome at any meeting, or by email.</p>
+      <p class="chart-foot" id="budget-asof">Questions about the budget are welcome at any meeting, or by email.</p>
     </div>
   </section>
 </div>
@@ -826,71 +806,111 @@
     }).join("");
   }
 
+  function pct(part, whole) {
+    var w = Number(whole) || 0, v = Number(part) || 0;
+    if (w <= 0) return 0;
+    return Math.max(0, Math.min(100, Math.round((v / w) * 100)));
+  }
+
+  function topLines(bucket) {
+    return ((bucket && bucket.items) || [])
+      .map(function (it) {
+        /* Actuals can go negative (a pass-through credit like Book Fair).
+           Those are dropped rather than shown as if they were spending. */
+        return { name: it.name, value: Number(it.actual) || 0, budgeted: Number(it.budgeted) || 0 };
+      })
+      .filter(function (it) { return it.value > 0; })
+      .sort(function (a, c) { return c.value - a.value; })
+      .slice(0, 7);
+  }
+
   function renderBudget(b) {
     if (!b || typeof b !== "object") return;
 
-    /* Only publish the budget once the sheet says the figures are real. */
+    /* The tab stays hidden unless the sheet says the figures are live AND
+       the workbook could actually be read. Half a budget is worse than none. */
     budgetLive = String(b.status || "").toLowerCase() === "live";
     var tab = document.getElementById("tab-budget");
     if (tab) tab.hidden = !budgetLive;
     if (!budgetLive) return;
 
-    var flag = document.getElementById("budget-flag");
-    if (flag) flag.hidden = true;
-
     if (b.intro) setText("budget-intro", b.intro);
 
-    var income = (b.income || []).slice().sort(function (a, c) { return (Number(c.amount) || 0) - (Number(a.amount) || 0); });
-    var spending = (b.spending || []).slice().sort(function (a, c) { return (Number(c.amount) || 0) - (Number(a.amount) || 0); });
+    var inc = b.income || { budgeted: 0, actual: 0, items: [] };
+    var exp = b.expenses || { budgeted: 0, actual: 0, items: [] };
+    var raised = Number(inc.actual) || 0;
+    var spent = Number(exp.actual) || 0;
+    var balances = Array.isArray(b.balances) ? b.balances : [];
+    var onHand = balances.reduce(function (t, x) { return t + (Number(x.amount) || 0); }, 0);
 
-    var raised = sum(income, "amount");
-    var spent = sum(spending, "amount");
-    var carryover = Number(b.carryover) || 0;
-
-    if (income.length || spending.length) {
-      setHTML("budget-tiles",
-        '<div class="tile lead"><dt>Raised this year</dt><dd>' + esc(money(raised)) + '</dd>' +
-          '<div class="tnote">Across ' + income.length + ' source' + (income.length === 1 ? '' : 's') + '</div></div>' +
-        '<div class="tile"><dt>Spent this year</dt><dd>' + esc(money(spent)) + '</dd>' +
-          '<div class="tnote">' + spending.length + ' spending ' + (spending.length === 1 ? 'line' : 'lines') + '</div></div>' +
-        '<div class="tile"><dt>Available</dt><dd>' + esc(money(raised + carryover - spent)) + '</dd>' +
-          '<div class="tnote">' + (carryover ? 'Including ' + esc(money(carryover)) + ' carryover' : 'No carryover recorded') + '</div></div>');
+    var tiles =
+      '<div class="tile lead"><dt>Raised so far</dt><dd>' + esc(money(raised)) + '</dd>' +
+        '<div class="tnote">of ' + esc(money(inc.budgeted)) + ' projected for the year</div></div>' +
+      '<div class="tile"><dt>Spent so far</dt><dd>' + esc(money(spent)) + '</dd>' +
+        '<div class="tnote">of ' + esc(money(exp.budgeted)) + ' budgeted</div></div>';
+    if (b.showBalances && balances.length) {
+      tiles += '<div class="tile"><dt>In the bank</dt><dd>' + esc(money(onHand)) + '</dd>' +
+        '<div class="tnote">' + balances.map(function (x) {
+          return esc(x.label) + ' ' + esc(money(x.amount));
+        }).join(" &middot; ") + '</div></div>';
     }
+    setHTML("budget-tiles", tiles);
 
-    if (income.length) setHTML("budget-income", barList(income, "source", "amount"));
-    if (spending.length) setHTML("budget-spending", barList(spending, "category", "amount"));
+    setHTML("budget-progress",
+      '<div class="prog"><h3>Fundraising</h3>' +
+        '<div class="pmeta">Against the year’s projected income</div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + pct(raised, inc.budgeted) + '%"></div></div>' +
+        '<div class="pfoot"><strong>' + esc(money(raised)) + '</strong> in · ' +
+          esc(money(Math.max(0, (Number(inc.budgeted) || 0) - raised))) + ' still to raise</div></div>' +
+      '<div class="prog"><h3>Spending</h3>' +
+        '<div class="pmeta">Against the year’s budget</div>' +
+        '<div class="bar-track"><div class="bar-fill" style="width:' + pct(spent, exp.budgeted) + '%"></div></div>' +
+        '<div class="pfoot"><strong>' + esc(money(spent)) + '</strong> out · ' +
+          esc(money(Math.max(0, (Number(exp.budgeted) || 0) - spent))) + ' left to spend</div></div>');
 
-    if (Array.isArray(b.classroomDollars) && b.classroomDollars.length) {
-      setHTML("classroom-dollars", b.classroomDollars.map(function (c) {
-        var students = Number(c.students) || 0;
-        var rate = Number(c.rate) || 6;
-        var allocated = students * rate;
-        var claimed = Number(c.claimed) || 0;
-        var pct = allocated ? Math.min(100, Math.round((claimed / allocated) * 100)) : 0;
-        return '<li class="cd" style="--bar: ' + schoolVar(c.school) + '">' +
-          '<div class="cdname"><span class="dot" aria-hidden="true"></span>' + esc(c.school) + '</div>' +
-          '<div class="bar-track cdbar"><div class="bar-fill" style="width:' + pct + '%"></div></div>' +
-          '<div class="cdmeta">' + esc(money(claimed)) + ' claimed of ' + esc(money(allocated)) +
-            ' &middot; ' + students + ' students</div></li>';
-      }).join(""));
+    var incomeTop = topLines(inc);
+    var spendTop = topLines(exp);
+    if (incomeTop.length) setHTML("budget-income", barList(incomeTop, "name", "value"));
+    if (spendTop.length) setHTML("budget-spending", barList(spendTop, "name", "value"));
+
+    /* The two pots staff draw from directly, matched loosely so a rename in
+       the workbook doesn't silently blank the section. */
+    var staffWanted = [
+      { match: /classroom dollar/i, label: "Classroom dollars", key: "locust",
+        note: "$6 per homeroom student, once a year" },
+      { match: /teacher request/i, label: "Teacher requests", key: "grant",
+        note: "Anything beyond classroom dollars" }
+    ];
+    var staff = [];
+    staffWanted.forEach(function (w) {
+      var hit = (exp.items || []).filter(function (it) { return w.match.test(it.name || ""); })[0];
+      if (!hit) return;
+      var budgeted = Number(hit.budgeted) || 0;
+      var used = Number(hit.actual) || 0;
+      staff.push('<li class="cd" style="--bar: ' + schoolVar(w.key) + '">' +
+        '<div class="cdname"><span class="dot" aria-hidden="true"></span>' + esc(w.label) + '</div>' +
+        '<div class="bar-track cdbar"><div class="bar-fill" style="width:' + pct(used, budgeted) + '%"></div></div>' +
+        '<div class="cdmeta">' + esc(money(Math.max(0, budgeted - used))) + ' still available of ' +
+          esc(money(budgeted)) + ' &middot; ' + esc(w.note) + '</div></li>');
+    });
+    var staffSection = document.getElementById("budget-staff-section");
+    if (staff.length) setHTML("budget-staff", staff.join(""));
+    else if (staffSection) staffSection.hidden = true;
+
+    var link = document.getElementById("budget-link");
+    var url = safeUrl(b.sheetUrl);
+    if (link && url) {
+      link.href = url;
+      link.removeAttribute("aria-disabled");
+    } else if (link) {
+      link.hidden = true;
     }
-
-    if (Array.isArray(b.funded) && b.funded.length) {
-      var body = b.funded
-        .map(function (f) { var c = {}; for (var k in f) c[k] = f[k]; c._d = parseDate(f.date); return c; })
-        .sort(function (a, c) { return (c._d || 0) - (a._d || 0); })
-        .map(function (f) {
-          return '<tr><td>' + esc(f._d ? fmt(f._d, { month: "short", year: "numeric" }) : (f.date || "")) + '</td>' +
-            '<td>' + esc(f.what) + '</td><td>' + esc(f.school) + '</td>' +
-            '<td class="amt">' + esc(money(f.amount)) + '</td></tr>';
-        }).join("");
-      var tbody = document.querySelector("#funded tbody");
-      if (tbody) tbody.innerHTML = body;
-    }
+    if (b.title) setText("budget-cta-title", "See the full " + b.title.toLowerCase().replace(/^cepta\s+/i, "CEPTA "));
 
     if (b.asOf) {
       var d = parseDate(b.asOf);
-      setText("budget-asof", "Figures as of " + (d ? fmt(d, { month: "long", day: "numeric", year: "numeric" }) : b.asOf) +
+      setText("budget-asof", "Figures read from the Treasurer's workbook on " +
+        (d ? fmt(d, { month: "long", day: "numeric", year: "numeric" }) : b.asOf) +
         ". Questions about the budget are welcome at any meeting, or by email.");
     }
   }
