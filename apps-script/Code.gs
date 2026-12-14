@@ -38,6 +38,13 @@ var ALLOWED_DOMAIN = 'marengo165.org';
 /** Fallback if the Settings tab has no requestEmail row. */
 var DEFAULT_REQUEST_EMAIL = 'cepta165@gmail.com';
 
+/**
+ * CEPTA's real working budget, kept by the treasurer. The site reads it live
+ * so nobody has to copy figures twice. Officers can repoint it from the
+ * Settings tab (budgetSheetId) without touching this file.
+ */
+var DEFAULT_BUDGET_SHEET_ID = '1XpnXysBcm1K8z7P-pI0u34q9JqL7yZCz7BXn10zbY7A';
+
 var TABS = {
   SETTINGS:    'Settings',
   SCHOOLS:     'Schools',
@@ -90,10 +97,11 @@ var SEED = {
       ['meetingIntro',   'CEPTA meets in the MCMS library on the same Tuesdays as the Board of Education. Meetings run about an hour. Enter through the main doors and sign in at the office.', 'Paragraph under the Meetings heading'],
       ['requestUrl',     '',                                  'Paste deployment B /exec URL here to link the form from the site'],
       ['requestEmailClassroom', '',                           'Optional separate inbox for classroom dollar claims; blank uses requestEmail'],
-      ['budgetStatus',   'example',                           'Set to "live" once real figures are entered. Controls the Example Figures notice.'],
-      ['budgetAsOf',     '2026-12-11',                        'Date shown under the budget tables'],
-      ['budgetCarryover','0',                                 'Balance carried in from last school year'],
-      ['budgetIntro',    '',                                  'Optional replacement for the budget intro paragraph']
+      ['budgetStatus',   'live',                              'Set to "live" to show the Budget tab, "off" to hide it.'],
+      ['budgetSheetId',  DEFAULT_BUDGET_SHEET_ID,             'ID of the treasurer\'s budget workbook. The site reads it live.'],
+      ['budgetSheetUrl', '',                                  'Blank builds the public link from budgetSheetId. Override only if needed.'],
+      ['budgetIntro',    '',                                  'Optional replacement for the budget intro paragraph'],
+      ['budgetShowBalances', 'yes',                           'Show the checking and savings balances on the site? yes or no.']
     ]
   },
   'Schools': {
@@ -573,40 +581,116 @@ function num_(v) {
   return isFinite(n) ? n : 0;
 }
 
-function buildBudget_(settings) {
+/**
+ * Reads the treasurer's budget workbook.
+ *
+ * The workbook is a hand-kept sheet, so this walks it by its section labels
+ * in column A ("Income", "Expenses", "Today's Balance") and by the
+ * "Total Projected ..." rows in column B, rather than by fixed row numbers.
+ * Inserting or reordering line items will not break it. Renaming a section
+ * heading will, and the site then falls back to hiding the tab rather than
+ * showing half a budget.
+ *
+ * Layout read: B = line item, C = budgeted, D = actual, E = remaining.
+ */
+function readLiveBudget_(settings) {
+  var id = clean_(settings.budgetSheetId, 120) || DEFAULT_BUDGET_SHEET_ID;
+  if (!id) return null;
+
+  var values;
+  try {
+    values = SpreadsheetApp.openById(id).getSheets()[0]
+      .getDataRange().getDisplayValues();
+  } catch (err) {
+    return null;
+  }
+  if (!values || !values.length) return null;
+
+  var section = '';
+  var income = { budgeted: 0, actual: 0, remaining: 0, items: [] };
+  var expenses = { budgeted: 0, actual: 0, remaining: 0, items: [] };
+  var balances = [];
+  var fundraisers = [];
+  var title = clean_(values[0] && values[0][0], 120);
+
+  for (var i = 0; i < values.length; i++) {
+    var row = values[i];
+    var head = String(row[0] == null ? '' : row[0]).trim();
+    var name = String(row[1] == null ? '' : row[1]).trim();
+
+    if (/^income$/i.test(head)) { section = 'income'; continue; }
+    if (/^expenses$/i.test(head)) { section = 'expenses'; continue; }
+    if (/balance/i.test(head)) { section = 'balance'; }
+
+    // Fundraiser totals sit off to the right, outside the two main sections.
+    var fName = String(row[7] == null ? '' : row[7]).trim();
+    if (fName && !/fundraiser totals/i.test(fName) && String(row[8] || '').trim()) {
+      fundraisers.push({ name: fName, amount: num_(row[8]) });
+    }
+
+    if (!name) continue;
+
+    if (section === 'balance') {
+      balances.push({ label: name, amount: num_(row[2]) });
+      continue;
+    }
+    if (section !== 'income' && section !== 'expenses') continue;
+
+    var entry = {
+      name: name,
+      budgeted: num_(row[2]),
+      actual: num_(row[3]),
+      remaining: num_(row[4])
+    };
+    var bucket = section === 'income' ? income : expenses;
+
+    if (/^total\b/i.test(name)) {
+      bucket.budgeted = entry.budgeted;
+      bucket.actual = entry.actual;
+      bucket.remaining = entry.remaining;
+      continue;
+    }
+    if (/^\*/.test(name)) continue;              // footnote row
+    if (!entry.budgeted && !entry.actual) continue;
+    bucket.items.push(entry);
+  }
+
+  if (!income.items.length && !expenses.items.length) return null;
+
   return {
-    status:    (settings.budgetStatus || 'example').toLowerCase(),
-    asOf:      settings.budgetAsOf || '',
-    intro:     settings.budgetIntro || '',
-    carryover: num_(settings.budgetCarryover),
-    income: readRows_(TABS.INCOME)
-      .filter(function (r) { return String(r.Source || '').trim(); })
-      .map(function (r) {
-        return { source: String(r.Source), amount: num_(r.Amount), date: toIsoDate_(r.Date), notes: String(r.Notes || '') };
-      }),
-    spending: readRows_(TABS.SPENDING)
-      .filter(function (r) { return String(r.Category || '').trim(); })
-      .map(function (r) {
-        return {
-          category: String(r.Category), amount: num_(r.Amount),
-          school: String(r.School || ''), date: toIsoDate_(r.Date), notes: String(r.Notes || '')
-        };
-      }),
-    classroomDollars: readRows_(TABS.ALLOCATION)
-      .filter(function (r) { return String(r.School || '').trim(); })
-      .map(function (r) {
-        return {
-          school: String(r.School),
-          students: num_(r['Homeroom Students']),
-          claimed: num_(r['Claimed To Date']),
-          rate: CLASSROOM_RATE
-        };
-      }),
-    funded: readRows_(TABS.FUNDED)
-      .filter(function (r) { return String(r.What || '').trim(); })
-      .map(function (r) {
-        return { date: toIsoDate_(r.Date), what: String(r.What), school: String(r.School || ''), amount: num_(r.Amount) };
-      })
+    title: title,
+    income: income,
+    expenses: expenses,
+    balances: balances,
+    fundraisers: fundraisers
+  };
+}
+
+function buildBudget_(settings) {
+  var requested = String(settings.budgetStatus || 'off').toLowerCase();
+  var sheetId = clean_(settings.budgetSheetId, 120) || DEFAULT_BUDGET_SHEET_ID;
+  var sheetUrl = clean_(settings.budgetSheetUrl, 300) ||
+    (sheetId ? 'https://docs.google.com/spreadsheets/d/' + sheetId + '/edit?usp=sharing' : '');
+
+  var empty = { status: 'off', sheetUrl: sheetUrl, intro: '', showBalances: false,
+                title: '', income: null, expenses: null, balances: [], fundraisers: [] };
+
+  if (requested !== 'live') return empty;
+
+  var live = readLiveBudget_(settings);
+  if (!live) return empty;                        // unreadable: hide, don't half-show
+
+  return {
+    status: 'live',
+    asOf: Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'yyyy-MM-dd'),
+    sheetUrl: sheetUrl,
+    intro: clean_(settings.budgetIntro, 600),
+    showBalances: !/^(no|false|off)$/i.test(String(settings.budgetShowBalances || 'yes').trim()),
+    title: live.title,
+    income: live.income,
+    expenses: live.expenses,
+    balances: live.balances,
+    fundraisers: live.fundraisers
   };
 }
 
